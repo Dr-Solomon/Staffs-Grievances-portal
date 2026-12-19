@@ -1,21 +1,20 @@
-EKH Staffs Representative Committee 
+EKH Staffs Representative 
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Staff Voice & Grievance Portal — Eka Kotebe Hospital</title>
+  <title>Staff Voice &amp; Grievance Portal — Eka Kotebe Hospital</title>
   <style>
     /* ============================================================
        DESIGN TOKENS & THEME VARIABLES (Zero External Dependencies)
        ============================================================ */
     :root {
       --bg-gradient: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 45%, #eef2ff 100%);
-      --bg-solid: #f4f7f9;
-      --surface: rgba(255, 255, 255, 0.78);
+      --surface: rgba(255, 255, 255, 0.82);
       --surface-solid: #ffffff;
-      --surface-alt: rgba(241, 245, 249, 0.85);
-      --input-bg: #f8fafc;
+      --surface-alt: rgba(241, 245, 249, 0.88);
+      --input-bg: #ffffff;
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
@@ -39,11 +38,12 @@ EKH Staffs Representative Committee
       --sky-soft: rgba(2, 132, 199, 0.13);
 
       /* 3D Glassmorphic & Neumorphic Shadows */
-      --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      --shadow-hover: 0 18px 38px rgba(13, 148, 136, 0.14), 0 4px 10px rgba(15, 23, 42, 0.06);
-      --shadow-inset: inset 3px 3px 7px rgba(15, 23, 42, 0.07), inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+      --shadow-card: 0 14px 34px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --shadow-hover: 0 18px 40px rgba(13, 148, 136, 0.15), 0 4px 10px rgba(15, 23, 42, 0.06);
+      --shadow-inset: inset 3px 3px 8px rgba(15, 23, 42, 0.09), inset -3px -3px 8px rgba(255, 255, 255, 0.95);
       --shadow-btn: 0 6px 16px rgba(13, 148, 136, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 
+      --radius-xl: 24px;
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
@@ -53,10 +53,9 @@ EKH Staffs Representative Committee
 
     [data-theme="dark"] {
       --bg-gradient: linear-gradient(135deg, #0b1120 0%, #0f172a 50%, #111827 100%);
-      --bg-solid: #0b1120;
-      --surface: rgba(30, 41, 59, 0.72);
+      --surface: rgba(30, 41, 59, 0.76);
       --surface-solid: #1e293b;
-      --surface-alt: rgba(15, 23, 42, 0.7);
+      --surface-alt: rgba(15, 23, 42, 0.72);
       --input-bg: #0f172a;
       --text-primary: #f1f5f9;
       --text-secondary: #cbd5e1;
@@ -79,21 +78,14 @@ EKH Staffs Representative Committee
       --sky: #38bdf8;
       --sky-soft: rgba(56, 189, 248, 0.16);
 
-      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      --shadow-hover: 0 18px 40px rgba(20, 184, 166, 0.16), 0 4px 12px rgba(0, 0, 0, 0.35);
+      --shadow-card: 0 16px 38px rgba(0, 0, 0, 0.44), 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --shadow-hover: 0 20px 42px rgba(20, 184, 166, 0.18), 0 4px 12px rgba(0, 0, 0, 0.35);
       --shadow-inset: inset 3px 3px 8px rgba(0, 0, 0, 0.55), inset -2px -2px 6px rgba(255, 255, 255, 0.04);
-      --shadow-btn: 0 6px 18px rgba(20, 184, 166, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      --shadow-btn: 0 6px 18px rgba(20, 184, 166, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -103,31 +95,30 @@ EKH Staffs Representative Committee
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      line-height: 1.5;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       transition: background 0.3s ease, color 0.3s ease;
     }
 
-    /* Ambient background decorative blobs */
     .bg-orb {
       position: fixed;
       border-radius: 50%;
-      filter: blur(80px);
+      filter: blur(85px);
       z-index: -1;
       pointer-events: none;
       opacity: 0.45;
     }
-    .bg-orb-1 { width: 340px; height: 340px; top: -80px; left: -60px; background: var(--teal-soft); }
-    .bg-orb-2 { width: 380px; height: 380px; bottom: -100px; right: -80px; background: var(--indigo-soft); }
+    .bg-orb-1 { width: 380px; height: 380px; top: -100px; left: -80px; background: var(--teal-soft); }
+    .bg-orb-2 { width: 420px; height: 420px; bottom: -120px; right: -80px; background: var(--indigo-soft); }
 
     /* ============================================================
-       LAYOUT CONTAINER
+       LAYOUT CONTAINER (Generous Max Width & Padding)
        ============================================================ */
     .app-container {
       width: 100%;
-      max-width: 1240px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 18px 16px 32px;
+      padding: 24px 20px 40px;
       flex: 1;
     }
 
@@ -139,26 +130,22 @@ EKH Staffs Representative Committee
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-xl);
       box-shadow: var(--shadow-card);
-      padding: 18px 22px;
+      padding: 20px 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 20px;
+      gap: 18px;
+      margin-bottom: 24px;
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .brand { display: flex; align-items: center; gap: 16px; }
 
     .brand-icon {
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       border-radius: 16px;
       background: linear-gradient(135deg, var(--teal) 0%, var(--indigo) 100%);
       color: #fff;
@@ -170,7 +157,7 @@ EKH Staffs Representative Committee
     }
 
     .brand-text h1 {
-      font-size: clamp(1.18rem, 2.2vw, 1.55rem);
+      font-size: clamp(1.2rem, 2.3vw, 1.6rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       background: linear-gradient(135deg, var(--teal-dark), var(--indigo));
@@ -186,7 +173,7 @@ EKH Staffs Representative Committee
     }
 
     .brand-text p {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       color: var(--text-secondary);
       font-weight: 500;
       margin-top: 2px;
@@ -195,19 +182,19 @@ EKH Staffs Representative Committee
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .offline-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
+      gap: 7px;
+      padding: 7px 14px;
       border-radius: var(--radius-pill);
       background: var(--emerald-soft);
       color: var(--emerald);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       border: 1px solid rgba(16, 185, 129, 0.25);
     }
@@ -220,141 +207,87 @@ EKH Staffs Representative Committee
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
     }
 
-    .theme-toggle {
+    .theme-toggle, .lock-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 14px;
+      padding: 10px 16px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-solid);
-      color: var(--text-primary);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-      transition: var(--transition);
-    }
-
-    .theme-toggle:hover {
-      transform: translateY(-1px);
-      border-color: var(--teal);
-      color: var(--teal);
-    }
-
-    .lock-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 9px 15px;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(79, 70, 229, 0.28);
-      background: var(--indigo-soft);
-      color: var(--indigo);
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       transition: var(--transition);
     }
 
-    .lock-btn:hover {
-      background: var(--indigo);
-      color: #ffffff;
-      transform: translateY(-1px);
+    .theme-toggle {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--text-primary);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
     }
+    .theme-toggle:hover { transform: translateY(-1px); border-color: var(--teal); color: var(--teal); }
+
+    .lock-btn {
+      border: 1px solid rgba(79, 70, 229, 0.28);
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+    .lock-btn:hover { background: var(--indigo); color: #ffffff; transform: translateY(-1px); }
 
     .lock-btn.unlocked {
       background: var(--rose-soft);
       color: var(--rose);
       border-color: rgba(225, 29, 72, 0.28);
     }
-
-    .lock-btn.unlocked:hover {
-      background: var(--rose);
-      color: #ffffff;
-    }
-
-    /* Confidentiality banner & Ticket confirmation card */
-    .confidentiality-banner {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      background: var(--indigo-soft);
-      border: 1px solid rgba(79, 70, 229, 0.22);
-      color: var(--text-primary);
-      font-size: 0.85rem;
-      margin-bottom: 18px;
-      line-height: 1.5;
-    }
-
-    .ticket-card {
-      text-align: center;
-      padding: 34px 20px;
-      border-radius: var(--radius-lg);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      animation: fadeSlide 0.28s ease;
-    }
-
-    .ticket-code {
-      display: inline-block;
-      margin: 14px 0 10px;
-      padding: 12px 24px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, var(--teal-soft), var(--indigo-soft));
-      border: 2px dashed var(--teal);
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--teal-dark);
-    }
-
-    [data-theme="dark"] .ticket-code {
-      color: #2dd4bf;
-    }
-
-    .pin-input {
-      text-align: center;
-      font-size: 1.6rem;
-      font-weight: 800;
-      letter-spacing: 0.35em;
-      max-width: 220px;
-      margin: 0 auto 14px;
-    }
+    .lock-btn.unlocked:hover { background: var(--rose); color: #ffffff; }
 
     /* ============================================================
-       NAVIGATION TABS
+       SPACIOUS FULL-WIDTH PILL NAVIGATION BAR
        ============================================================ */
+    .nav-shell {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-card);
+      padding: 10px;
+      margin-bottom: 28px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .nav-shell::-webkit-scrollbar { display: none; }
+
     .nav-tabs {
       display: flex;
-      gap: 10px;
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 8px;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 22px;
-      overflow-x: auto;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: max-content;
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--border-strong);
+      flex-shrink: 0;
     }
 
     .tab-btn {
-      flex: 1;
-      min-width: 150px;
+      flex: 1 1 0;
+      min-width: 220px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: var(--radius-pill);
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 0.92rem;
-      font-weight: 650;
+      font-size: 0.96rem;
+      font-weight: 700;
       cursor: pointer;
       transition: var(--transition);
       white-space: nowrap;
@@ -372,31 +305,24 @@ EKH Staffs Representative Committee
     }
 
     .tab-badge {
-      padding: 2px 8px;
+      padding: 3px 10px;
       border-radius: var(--radius-pill);
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.24);
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.25);
     }
 
     .tab-btn:not(.active) .tab-badge {
       background: var(--teal-soft);
       color: var(--teal-dark);
     }
-    [data-theme="dark"] .tab-btn:not(.active) .tab-badge {
-      color: var(--teal);
-    }
+    [data-theme="dark"] .tab-btn:not(.active) .tab-badge { color: var(--teal); }
 
     /* ============================================================
-       TAB PANELS & CARDS
+       PANELS & CARDS
        ============================================================ */
-    .tab-panel {
-      display: none;
-      animation: fadeSlide 0.28s ease;
-    }
-    .tab-panel.active {
-      display: block;
-    }
+    .tab-panel { display: none; animation: fadeSlide 0.28s ease; }
+    .tab-panel.active { display: block; }
 
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(8px); }
@@ -408,10 +334,10 @@ EKH Staffs Representative Committee
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-xl);
       box-shadow: var(--shadow-card);
-      padding: 24px;
-      margin-bottom: 20px;
+      padding: 28px;
+      margin-bottom: 24px;
       transition: var(--transition);
     }
 
@@ -419,14 +345,14 @@ EKH Staffs Representative Committee
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 14px;
+      margin-bottom: 22px;
       flex-wrap: wrap;
     }
 
     .card-title {
-      font-size: 1.15rem;
-      font-weight: 750;
+      font-size: 1.2rem;
+      font-weight: 800;
       color: var(--text-primary);
       display: flex;
       align-items: center;
@@ -434,10 +360,47 @@ EKH Staffs Representative Committee
     }
 
     .card-subtitle {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 4px;
     }
+
+    /* Confidentiality Banner & Ticket Card */
+    .confidentiality-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--indigo-soft);
+      border: 1px solid rgba(79, 70, 229, 0.22);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      margin-bottom: 24px;
+      line-height: 1.55;
+    }
+
+    .ticket-card {
+      text-align: center;
+      padding: 40px 24px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .ticket-code {
+      display: inline-block;
+      margin: 18px 0 12px;
+      padding: 14px 28px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--teal-soft), var(--indigo-soft));
+      border: 2px dashed var(--teal);
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--teal-dark);
+    }
+    [data-theme="dark"] .ticket-code { color: #2dd4bf; }
 
     /* ============================================================
        INWARD-CURVED NEUMORPHIC FORM INPUTS
@@ -445,64 +408,57 @@ EKH Staffs Representative Committee
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 20px;
     }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .form-group.full-width {
-      grid-column: 1 / -1;
-    }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group.full-width { grid-column: 1 / -1; }
 
     label {
-      font-size: 0.85rem;
-      font-weight: 650;
+      font-size: 0.87rem;
+      font-weight: 700;
       color: var(--text-secondary);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
-
     .req { color: var(--rose); margin-left: 3px; }
 
     .input-control,
     select.input-control,
     textarea.input-control {
       width: 100%;
-      padding: 12px 15px;
+      padding: 13px 16px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
       background: var(--input-bg);
       color: var(--text-primary);
       font-family: inherit;
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       box-shadow: var(--shadow-inset);
       outline: none;
       transition: var(--transition);
     }
 
-    textarea.input-control {
-      min-height: 125px;
-      resize: vertical;
-      line-height: 1.55;
-    }
+    textarea.input-control { min-height: 130px; resize: vertical; line-height: 1.6; }
 
     .input-control:focus {
       border-color: var(--teal);
       box-shadow: var(--shadow-inset), 0 0 0 3px var(--teal-soft);
-      background: var(--surface-solid);
+    }
+    .input-control:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .pin-input {
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 0.35em;
+      max-width: 240px;
+      margin: 0 auto 14px;
     }
 
-    .input-control:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    /* Toggle Switch for Anonymous */
+    /* Anonymous Switch */
     .switch-row {
       display: inline-flex;
       align-items: center;
@@ -510,24 +466,20 @@ EKH Staffs Representative Committee
       cursor: pointer;
       user-select: none;
       font-size: 0.82rem;
-      font-weight: 650;
+      font-weight: 700;
       color: var(--indigo);
     }
-
-    .switch-row input {
-      display: none;
-    }
+    .switch-row input { display: none; }
 
     .switch-track {
-      width: 40px;
+      width: 42px;
       height: 22px;
       border-radius: var(--radius-pill);
       background: var(--border-strong);
       position: relative;
       transition: var(--transition);
-      box-shadow: inset 1px 1px 3px rgba(0,0,0,0.18);
+      box-shadow: inset 1px 1px 3px rgba(0,0,0,0.2);
     }
-
     .switch-track::after {
       content: "";
       position: absolute;
@@ -537,17 +489,11 @@ EKH Staffs Representative Committee
       height: 16px;
       border-radius: 50%;
       background: #fff;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.22);
       transition: var(--transition);
     }
-
-    .switch-row input:checked + .switch-track {
-      background: linear-gradient(135deg, var(--teal), var(--indigo));
-    }
-
-    .switch-row input:checked + .switch-track::after {
-      transform: translateX(18px);
-    }
+    .switch-row input:checked + .switch-track { background: linear-gradient(135deg, var(--teal), var(--indigo)); }
+    .switch-row input:checked + .switch-track::after { transform: translateX(20px); }
 
     /* ============================================================
        BUTTONS
@@ -557,17 +503,16 @@ EKH Staffs Representative Committee
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 18px;
+      padding: 12px 20px;
       border-radius: var(--radius-md);
       border: 1px solid transparent;
       font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 650;
+      font-size: 0.92rem;
+      font-weight: 700;
       cursor: pointer;
       transition: var(--transition);
       white-space: nowrap;
     }
-
     .btn:active { transform: scale(0.97); }
 
     .btn-primary {
@@ -575,10 +520,7 @@ EKH Staffs Representative Committee
       color: #fff;
       box-shadow: var(--shadow-btn);
     }
-    .btn-primary:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-    }
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
     .btn-secondary {
       background: var(--surface-solid);
@@ -586,11 +528,7 @@ EKH Staffs Representative Committee
       border-color: var(--border-strong);
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
     }
-    .btn-secondary:hover {
-      border-color: var(--teal);
-      color: var(--teal);
-      transform: translateY(-1px);
-    }
+    .btn-secondary:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-1px); }
 
     .btn-emerald {
       background: var(--emerald-soft);
@@ -606,146 +544,25 @@ EKH Staffs Representative Committee
     }
     .btn-danger:hover { background: var(--rose); color: #fff; }
 
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.8rem;
-      border-radius: var(--radius-sm);
-    }
+    .btn-sm { padding: 9px 14px; font-size: 0.84rem; border-radius: var(--radius-sm); }
 
     .form-actions {
       display: flex;
       align-items: center;
       justify-content: flex-end;
       gap: 12px;
-      margin-top: 22px;
+      margin-top: 24px;
       flex-wrap: wrap;
     }
 
     /* ============================================================
-       TOOLBAR & FILTERS (Records Tab)
-       ============================================================ */
-    .toolbar {
-      display: grid;
-      grid-template-columns: 1.8fr repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .action-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border-strong);
-    }
-
-    .btn-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* ============================================================
-       BADGES
-       ============================================================ */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-    }
-
-    .badge-grievance { background: var(--rose-soft); color: var(--rose); }
-    .badge-suggestion { background: var(--indigo-soft); color: var(--indigo); }
-    .badge-comment { background: var(--sky-soft); color: var(--sky); }
-    .badge-compliment { background: var(--emerald-soft); color: var(--emerald); }
-
-    .badge-pending { background: var(--amber-soft); color: var(--amber); }
-    .badge-under-review { background: var(--indigo-soft); color: var(--indigo); }
-    .badge-resolved { background: var(--emerald-soft); color: var(--emerald); }
-    .badge-dismissed { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
-
-    .priority-low { color: var(--text-muted); }
-    .priority-medium { color: var(--sky); font-weight: 700; }
-    .priority-high { color: var(--amber); font-weight: 700; }
-    .priority-urgent { color: var(--rose); font-weight: 800; }
-
-    /* ============================================================
-       RECORDS TABLE & MOBILE CARDS
-       ============================================================ */
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--surface-solid);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 780px;
-    }
-
-    th, td {
-      padding: 13px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.87rem;
-      vertical-align: middle;
-    }
-
-    th {
-      background: var(--surface-alt);
-      color: var(--text-secondary);
-      font-weight: 700;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    tbody tr {
-      transition: background 0.18s ease;
-    }
-    tbody tr:hover {
-      background: var(--teal-soft);
-    }
-    tbody tr:last-child td { border-bottom: none; }
-
-    .subject-cell {
-      font-weight: 700;
-      color: var(--text-primary);
-      max-width: 240px;
-    }
-    .sub-meta {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      font-weight: 500;
-      margin-top: 2px;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 46px 20px;
-      color: var(--text-muted);
-    }
-
-    /* ============================================================
-       DASHBOARD KPIs, INSIGHTS & SVG CHARTS
+       SPACIOUS SUMMARY DASHBOARD (KPIs & SVG Charts)
        ============================================================ */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      margin-bottom: 26px;
     }
 
     .kpi-card {
@@ -753,54 +570,44 @@ EKH Staffs Representative Committee
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-xl);
       box-shadow: var(--shadow-card);
-      padding: 18px;
+      padding: 26px 24px;
       position: relative;
       overflow: hidden;
       transition: var(--transition);
     }
-
-    .kpi-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-hover);
-    }
-
+    .kpi-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
     .kpi-card::before {
       content: "";
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 4px;
+      height: 5px;
       background: var(--kpi-accent, var(--teal));
     }
 
     .kpi-label {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
-
     .kpi-value {
-      font-size: 1.85rem;
+      font-size: 2.3rem;
       font-weight: 800;
       color: var(--text-primary);
-      margin: 6px 0 2px;
+      margin: 10px 0 4px;
       letter-spacing: -0.02em;
+      line-height: 1.1;
     }
-
-    .kpi-foot {
-      font-size: 0.77rem;
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
+    .kpi-foot { font-size: 0.84rem; color: var(--text-secondary); font-weight: 500; }
 
     .charts-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-      margin-bottom: 20px;
+      gap: 24px;
+      margin-bottom: 24px;
     }
 
     .chart-box {
@@ -814,140 +621,181 @@ EKH Staffs Representative Committee
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 24px;
+      gap: 28px;
       flex-wrap: wrap;
     }
 
-    .legend-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-width: 150px;
-    }
-
+    .legend-list { display: flex; flex-direction: column; gap: 12px; min-width: 170px; }
     .legend-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 0.86rem;
+      gap: 14px;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--text-secondary);
     }
+    .legend-left { display: flex; align-items: center; gap: 9px; }
+    .legend-dot { width: 12px; height: 12px; border-radius: 4px; }
 
-    .legend-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .legend-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 4px;
-    }
-
-    .bar-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .bar-row {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .bar-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.83rem;
-      font-weight: 650;
-      color: var(--text-secondary);
-    }
-
+    .bar-list { display: flex; flex-direction: column; gap: 14px; }
+    .bar-row { display: flex; flex-direction: column; gap: 6px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 650; color: var(--text-secondary); }
     .bar-track {
-      height: 12px;
+      height: 13px;
       border-radius: var(--radius-pill);
-      background: var(--input-bg);
+      background: var(--surface-alt);
       box-shadow: var(--shadow-inset);
       overflow: hidden;
     }
+    .bar-fill { height: 100%; border-radius: var(--radius-pill); transition: width 0.55s ease; }
 
-    .bar-fill {
-      height: 100%;
-      border-radius: var(--radius-pill);
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    /* ============================================================
+       ROOMY CASES & MANAGEMENT (Filters & Table)
+       ============================================================ */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .toolbar .search-box { flex: 2 1 280px; }
+    .toolbar .filter-item { flex: 1 1 170px; }
+
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-strong);
     }
 
-    .insights-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
+    .btn-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    .insight-item {
-      padding: 16px;
-      border-radius: var(--radius-md);
-      background: var(--surface-alt);
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
       border: 1px solid var(--border);
+      background: var(--surface-solid);
     }
 
-    .insight-title {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      font-weight: 700;
-      margin-bottom: 6px;
+    table { width: 100%; border-collapse: collapse; min-width: 860px; }
+
+    th, td {
+      padding: 16px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      vertical-align: middle;
     }
 
-    .insight-val {
-      font-size: 1.05rem;
-      font-weight: 750;
-      color: var(--text-primary);
-    }
-
-    .insight-note {
-      font-size: 0.8rem;
+    th {
+      background: var(--surface-alt);
       color: var(--text-secondary);
-      margin-top: 3px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tbody tr { transition: background 0.18s ease; }
+    tbody tr:hover { background: var(--teal-soft); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .subject-cell { font-weight: 700; color: var(--text-primary); max-width: 280px; }
+    .sub-meta { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; margin-top: 3px; }
+    .empty-state { text-align: center; padding: 52px 20px; color: var(--text-muted); }
+
+    /* ============================================================
+       BADGES
+       ============================================================ */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-grievance { background: var(--rose-soft); color: var(--rose); }
+    .badge-suggestion { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-comment { background: var(--sky-soft); color: var(--sky); }
+    .badge-safety { background: var(--amber-soft); color: var(--amber); }
+    .badge-equipment { background: var(--teal-soft); color: var(--teal-dark); }
+    [data-theme="dark"] .badge-equipment { color: var(--teal); }
+    .badge-other { background: var(--surface-alt); color: var(--text-secondary); border: 1px solid var(--border); }
+
+    .badge-open { background: var(--amber-soft); color: var(--amber); }
+    .badge-in-review { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-resolved { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-closed { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+
+    .urgency-low { color: var(--text-muted); font-weight: 600; }
+    .urgency-medium { color: var(--sky); font-weight: 700; }
+    .urgency-high { color: var(--amber); font-weight: 700; }
+    .urgency-critical { color: var(--rose); font-weight: 800; }
+
+    /* ============================================================
+       2-COLUMN SECURITY & SETTINGS LAYOUT
+       ============================================================ */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .settings-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .danger-card {
+      border-color: rgba(225, 29, 72, 0.3);
+      background: linear-gradient(135deg, var(--surface) 0%, var(--rose-soft) 100%);
+    }
+
+    .settings-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
     /* ============================================================
-       MODAL
+       MODALS & TOASTS
        ============================================================ */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.56);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 18px;
       z-index: 1000;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-      animation: fadeIn 0.2s ease;
-    }
-
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
     .modal-dialog {
       width: 100%;
-      max-width: 640px;
+      max-width: 660px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--surface-solid);
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
-      padding: 24px;
+      border-radius: var(--radius-xl);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+      padding: 28px;
     }
 
     .modal-head {
@@ -955,8 +803,8 @@ EKH Staffs Representative Committee
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -964,46 +812,40 @@ EKH Staffs Representative Committee
       background: var(--surface-alt);
       border: 1px solid var(--border);
       color: var(--text-secondary);
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
-
-    .modal-close:hover {
-      color: var(--rose);
-      border-color: var(--rose);
-    }
+    .modal-close:hover { color: var(--rose); border-color: var(--rose); }
 
     .detail-box {
       background: var(--input-bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 16px;
       box-shadow: var(--shadow-inset);
-      font-size: 0.92rem;
-      line-height: 1.6;
+      font-size: 0.94rem;
+      line-height: 1.65;
       color: var(--text-primary);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       white-space: pre-wrap;
     }
 
-    /* ============================================================
-       TOAST NOTIFICATIONS
-       ============================================================ */
     .toast-container {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 24px;
+      right: 24px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       z-index: 1200;
-      max-width: 340px;
+      max-width: 360px;
     }
 
     .toast {
@@ -1012,8 +854,8 @@ EKH Staffs Representative Committee
       border: 1px solid var(--border-strong);
       border-left: 4px solid var(--teal);
       border-radius: var(--radius-md);
-      padding: 12px 16px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      padding: 13px 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
       font-size: 0.88rem;
       font-weight: 600;
       display: flex;
@@ -1030,82 +872,50 @@ EKH Staffs Representative Committee
       to { opacity: 1; transform: translateX(0); }
     }
 
-    /* ============================================================
-       FOOTER
-       ============================================================ */
     footer {
       text-align: center;
-      padding: 18px 16px 26px;
-      font-size: 0.84rem;
+      padding: 20px 16px 28px;
+      font-size: 0.86rem;
       color: var(--text-muted);
       font-weight: 600;
     }
 
+    .hidden { display: none !important; }
+    .print-only-header { display: none; }
+
     /* ============================================================
-       RESPONSIVE DESIGN
+       RESPONSIVE BREAKPOINTS
        ============================================================ */
     @media (max-width: 1024px) {
-      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .toolbar .search-box { grid-column: 1 / -1; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .settings-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 768px) {
+      .app-container { padding: 16px 14px 32px; }
+      .glass-card { padding: 20px; }
       .form-grid { grid-template-columns: 1fr; }
       .charts-grid { grid-template-columns: 1fr; }
-      .insights-grid { grid-template-columns: 1fr; }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .app-header { padding: 16px; }
-      .glass-card { padding: 18px; }
+      .settings-btn-grid { grid-template-columns: 1fr; }
+      .nav-shell { border-radius: var(--radius-lg); padding: 8px; }
+      .tab-btn { min-width: 185px; padding: 12px 18px; font-size: 0.9rem; }
     }
 
     @media (max-width: 480px) {
       .kpi-grid { grid-template-columns: 1fr; }
-      .toolbar { grid-template-columns: 1fr; }
-      .tab-btn { min-width: 120px; padding: 10px 12px; font-size: 0.84rem; }
+      .app-header { padding: 16px; }
     }
-
-    /* Badge mapping for Open / In Review / Closed */
-    .badge-open { background: var(--amber-soft); color: var(--amber); }
-    .badge-in-review { background: var(--indigo-soft); color: var(--indigo); }
-    .badge-closed { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
-
-    /* Hide committee-only elements while in Staff Submission Mode */
-    .hidden { display: none !important; }
-
-    /* ============================================================
-       PRINT STYLES (Clean Summary Report)
-       ============================================================ */
-    .print-only-header { display: none; }
 
     @media print {
       body { background: #ffffff !important; color: #000000 !important; }
-      .bg-orb, .nav-tabs, .header-actions, .action-bar, .toast-container, .modal-backdrop, .no-print {
-        display: none !important;
-      }
-      .app-header {
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
-        background: #ffffff !important;
-      }
-      .print-only-header {
-        display: block;
-        margin-bottom: 14px;
-        font-size: 0.85rem;
-        color: #475569;
-      }
+      .bg-orb, .nav-shell, .header-actions, .action-bar, .toast-container, .modal-backdrop, .no-print { display: none !important; }
+      .app-header { box-shadow: none !important; border: 1px solid #cbd5e1 !important; background: #fff !important; }
+      .print-only-header { display: block; margin-bottom: 14px; font-size: 0.86rem; color: #475569; }
       .tab-panel { display: none !important; }
       #panel-dashboard { display: block !important; }
-      .glass-card, .kpi-card {
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
-        background: #ffffff !important;
-        break-inside: avoid;
-      }
-      .kpi-grid { grid-template-columns: repeat(5, 1fr) !important; }
+      .glass-card, .kpi-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; background: #fff !important; break-inside: avoid; }
+      .kpi-grid { grid-template-columns: repeat(4, 1fr) !important; }
       .charts-grid { grid-template-columns: repeat(2, 1fr) !important; }
-      .insights-grid { grid-template-columns: repeat(3, 1fr) !important; }
-      footer { border-top: 1px solid #cbd5e1; margin-top: 16px; }
     }
   </style>
 </head>
@@ -1119,19 +929,18 @@ EKH Staffs Representative Committee
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2v20M2 12h20" opacity="0.25"></path>
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
             <path d="M12 7v4M10 9h4"></path>
           </svg>
         </div>
         <div class="brand-text">
           <h1>Staff Voice &amp; Grievance Portal</h1>
-          <p>Eka Kotebe Hospital — Feedback, Comments &amp; Suggestions System</p>
+          <p>Eka Kotebe Hospital — Confidential Feedback, Comments &amp; Suggestions</p>
         </div>
       </div>
 
       <div class="header-actions">
-        <span class="offline-pill" title="Works 100% offline using browser storage">
+        <span class="offline-pill" title="100% offline using browser localStorage">
           <span class="offline-dot"></span> Offline Ready
         </span>
         <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark and light theme">
@@ -1147,28 +956,32 @@ EKH Staffs Representative Committee
 
     <div class="print-only-header" id="printTimestamp"></div>
 
-    <!-- COMMITTEE-ONLY NAVIGATION TABS (Hidden in Staff Submission Mode) -->
-    <nav class="nav-tabs hidden" id="committeeNavTabs" role="tablist" aria-label="Committee Portal Navigation">
-      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="dashboard">
-        <span>📊</span> Summary &amp; Analytics
-      </button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="records">
-        <span>🗂️</span> Cases &amp; Management <span class="tab-badge" id="navRecordCount">0</span>
-      </button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="settings">
-        <span>⚙️</span> Security &amp; PIN
-      </button>
-    </nav>
+    <!-- SPACIOUS COMMITTEE NAVIGATION BAR (Hidden in Staff Submission Mode) -->
+    <div class="nav-shell hidden" id="committeeNavShell">
+      <nav class="nav-tabs" role="tablist" aria-label="Committee Portal Navigation">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="dashboard" type="button">
+          <span>📊</span> Summary Dashboard
+        </button>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="records" type="button">
+          <span>🗂️</span> Cases &amp; Management <span class="tab-badge" id="navRecordCount">0</span>
+        </button>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="settings" type="button">
+          <span>🔐</span> Security &amp; Settings
+        </button>
+      </nav>
+    </div>
 
     <!-- ============================================================
-         STAFF SUBMISSION MODE (Default Kiosk / Private View)
+         DEFAULT VIEW: STAFF SUBMISSION MODE (Confidential)
          ============================================================ -->
     <section id="panel-submit" class="tab-panel active" role="tabpanel">
       <div class="glass-card" id="submitFormCard">
         <div class="card-header">
           <div>
             <h2 class="card-title">Submit Staff Feedback, Grievance or Suggestion</h2>
-            <p class="card-subtitle">Private submission view. Previous entries and analytics are locked exclusively for the Committee.</p>
+            <p class="card-subtitle">Private submission form. Previous entries, case tables, and analytics are strictly hidden and accessible only to the Committee.</p>
           </div>
         </div>
 
@@ -1176,19 +989,14 @@ EKH Staffs Representative Committee
           <div class="form-grid">
             <div class="form-group">
               <label for="staffName">
-                <span>Staff Name</span>
+                <span>Name / Phone (Optional)</span>
                 <label class="switch-row" style="margin:0;">
                   <input type="checkbox" id="isAnonymous" />
                   <span class="switch-track"></span>
-                  Submit Anonymously
+                  Anonymous
                 </label>
               </label>
-              <input type="text" id="staffName" class="input-control" placeholder="e.g., Sr. Tigist Bekele / Dr. Dawit" />
-            </div>
-
-            <div class="form-group">
-              <label for="entryDate">Date <span class="req">*</span></label>
-              <input type="date" id="entryDate" class="input-control" required />
+              <input type="text" id="staffName" class="input-control" placeholder="e.g., Sr. Tigist Bekele • 0911-000000" />
             </div>
 
             <div class="form-group">
@@ -1208,33 +1016,35 @@ EKH Staffs Representative Committee
             </div>
 
             <div class="form-group">
-              <label for="entryType">Category / Type <span class="req">*</span></label>
-              <select id="entryType" class="input-control" required>
+              <label for="entryCategory">Category <span class="req">*</span></label>
+              <select id="entryCategory" class="input-control" required>
                 <option value="Grievance">Grievance</option>
-                <option value="Suggestion">Suggestion</option>
                 <option value="Comment">Comment</option>
-                <option value="Compliment">Compliment</option>
+                <option value="Suggestion">Suggestion</option>
+                <option value="Safety/IPC">Safety/IPC</option>
+                <option value="Equipment/Supply">Equipment/Supply</option>
+                <option value="Other">Other</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="priority">Priority Level <span class="req">*</span></label>
-              <select id="priority" class="input-control" required>
+              <label for="entryUrgency">Urgency Level <span class="req">*</span></label>
+              <select id="entryUrgency" class="input-control" required>
                 <option value="Low">Low</option>
                 <option value="Medium" selected>Medium</option>
                 <option value="High">High</option>
-                <option value="Urgent">Urgent</option>
+                <option value="Critical">Critical</option>
               </select>
             </div>
 
-            <div class="form-group">
-              <label for="subject">Subject / Title <span class="req">*</span></label>
-              <input type="text" id="subject" class="input-control" placeholder="Brief summary of the issue or idea" required />
+            <div class="form-group full-width">
+              <label for="subject">Subject <span class="req">*</span></label>
+              <input type="text" id="subject" class="input-control" placeholder="Brief summary of the issue, comment, or suggestion" required />
             </div>
 
             <div class="form-group full-width">
-              <label for="description">Detailed Description <span class="req">*</span></label>
-              <textarea id="description" class="input-control" placeholder="Describe the situation, location, impact, or your proposed recommendation in detail..." required></textarea>
+              <label for="details">Details <span class="req">*</span></label>
+              <textarea id="details" class="input-control" placeholder="Describe the situation, location, impact, or your proposed recommendation in detail..." required></textarea>
             </div>
           </div>
 
@@ -1247,17 +1057,17 @@ EKH Staffs Representative Committee
         </form>
       </div>
 
-      <!-- Ticket Confirmation Screen (Shown after staff submits) -->
+      <!-- Ticket Confirmation Screen -->
       <div class="glass-card hidden" id="ticketConfirmCard">
         <div class="ticket-card">
-          <div style="font-size:2.6rem;">✅</div>
-          <h2 style="font-size:1.35rem; font-weight:800; margin-top:8px;">Submission Received Confidentially</h2>
-          <p style="color:var(--text-secondary); font-size:0.92rem; margin-top:6px;">
-            Your entry has been securely queued for the Eka Kotebe Hospital Committee. Save your reference ticket ID below:
+          <div style="font-size:2.8rem;">✅</div>
+          <h2 style="font-size:1.4rem; font-weight:800; margin-top:10px;">Submission Received Confidentially</h2>
+          <p style="color:var(--text-secondary); font-size:0.95rem; margin-top:6px;">
+            Thank you for speaking up. Save your private reference ticket ID below:
           </p>
-          <div class="ticket-code" id="generatedTicketId">EKH-2026-0001</div>
-          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:20px;">
-            For privacy, previous submissions are hidden on this screen.
+          <div class="ticket-code" id="generatedTicketId">EKH-2026-1001</div>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:24px;">
+            For staff confidentiality, previous submissions cannot be viewed from this screen.
           </p>
           <button type="button" class="btn btn-primary" id="submitAnotherBtn">
             <span>➕</span> Submit Another Feedback
@@ -1267,82 +1077,139 @@ EKH Staffs Representative Committee
     </section>
 
     <!-- ============================================================
-         COMMITTEE TAB: RECORDS & MANAGEMENT
+         COMMITTEE TAB 1: SUMMARY DASHBOARD
+         ============================================================ -->
+    <section id="panel-dashboard" class="tab-panel" role="tabpanel">
+      <div class="confidentiality-banner">
+        <span style="font-size:1.3rem;">🛡️</span>
+        <div>
+          <strong>Committee Analytics View:</strong> Data is stored offline in this browser profile. Staff in Submission Mode cannot view these records. Use <strong>Security &amp; Settings</strong> to export backups, merge files from other hospital devices, or print reports.
+        </div>
+      </div>
+
+      <!-- Spacious KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card" style="--kpi-accent: var(--indigo);">
+          <div class="kpi-label">Total Cases</div>
+          <div class="kpi-value" id="kpiTotal">0</div>
+          <div class="kpi-foot">All recorded submissions</div>
+        </div>
+        <div class="kpi-card" style="--kpi-accent: var(--amber);">
+          <div class="kpi-label">Open / Pending</div>
+          <div class="kpi-value" id="kpiOpen">0</div>
+          <div class="kpi-foot" id="kpiOpenFoot">Awaiting action</div>
+        </div>
+        <div class="kpi-card" style="--kpi-accent: var(--emerald);">
+          <div class="kpi-label">Resolved</div>
+          <div class="kpi-value" id="kpiResolved">0</div>
+          <div class="kpi-foot" id="kpiRateFoot">0% resolution rate</div>
+        </div>
+        <div class="kpi-card" style="--kpi-accent: var(--rose);">
+          <div class="kpi-label">Critical / High</div>
+          <div class="kpi-value" id="kpiCritical">0</div>
+          <div class="kpi-foot">Urgent attention items</div>
+        </div>
+      </div>
+
+      <!-- Interactive SVG Analytics Charts -->
+      <div class="charts-grid">
+        <div class="glass-card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Cases by Category</h3>
+              <p class="card-subtitle">Interactive bar chart of feedback types</p>
+            </div>
+          </div>
+          <div class="chart-box" id="chartCategoryBars"></div>
+        </div>
+
+        <div class="glass-card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Cases by Status</h3>
+              <p class="card-subtitle">Live donut chart of resolution workflow</p>
+            </div>
+          </div>
+          <div class="chart-box" id="chartStatusDonut"></div>
+        </div>
+      </div>
+
+      <!-- Department Breakdown -->
+      <div class="glass-card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Department Breakdown</h3>
+            <p class="card-subtitle">Submission volume across Eka Kotebe Hospital units</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm no-print" id="dashPrintBtn">🖨️ Print Report</button>
+        </div>
+        <div id="chartDeptBars"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         COMMITTEE TAB 2: CASES & MANAGEMENT
          ============================================================ -->
     <section id="panel-records" class="tab-panel" role="tabpanel">
       <div class="glass-card">
         <div class="card-header">
           <div>
             <h2 class="card-title">Cases &amp; Management</h2>
-            <p class="card-subtitle">Search, filter, review details, update status, and add confidential committee notes.</p>
+            <p class="card-subtitle">Search, filter, update case status, record committee notes, or remove entries.</p>
           </div>
-          <div id="filteredCountLabel" class="badge badge-in-review">0 entries shown</div>
+          <div id="filteredCountLabel" class="badge badge-in-review">0 cases shown</div>
         </div>
 
-        <!-- Filters -->
+        <!-- Roomy Filter Toolbar -->
         <div class="toolbar">
           <div class="search-box">
-            <input type="search" id="searchInput" class="input-control" placeholder="🔍 Search ticket ID, subject, name, description..." />
+            <input type="search" id="searchInput" class="input-control" placeholder="🔍 Search ticket ID, subject, department, details..." />
           </div>
-          <select id="filterType" class="input-control" aria-label="Filter by Type">
-            <option value="All">All Categories</option>
-            <option value="Grievance">Grievance</option>
-            <option value="Suggestion">Suggestion</option>
-            <option value="Comment">Comment</option>
-            <option value="Compliment">Compliment</option>
-          </select>
-          <select id="filterStatus" class="input-control" aria-label="Filter by Status">
-            <option value="All">All Statuses</option>
-            <option value="Open">Open</option>
-            <option value="In Review">In Review</option>
-            <option value="Resolved">Resolved</option>
-            <option value="Closed">Closed</option>
-          </select>
-          <select id="filterDepartment" class="input-control" aria-label="Filter by Department">
-            <option value="All">All Departments</option>
-            <option value="Gynecology & Obstetrics">Gynecology &amp; Obstetrics</option>
-            <option value="Emergency">Emergency</option>
-            <option value="Outpatient">Outpatient</option>
-            <option value="Inpatient">Inpatient</option>
-            <option value="Clothing Supply & Quality Monitoring">Clothing Supply &amp; Quality Monitoring</option>
-            <option value="Pharmacy">Pharmacy</option>
-            <option value="Laboratory">Laboratory</option>
-            <option value="Administration">Administration</option>
-            <option value="Other">Other</option>
-          </select>
-          <select id="filterPriority" class="input-control" aria-label="Filter by Priority">
-            <option value="All">All Priorities</option>
-            <option value="Low">Low</option>
-            <option value="Medium">Medium</option>
-            <option value="High">High</option>
-            <option value="Urgent">Urgent</option>
-          </select>
+          <div class="filter-item">
+            <select id="filterCategory" class="input-control" aria-label="Filter by Category">
+              <option value="All">All Categories</option>
+              <option value="Grievance">Grievance</option>
+              <option value="Comment">Comment</option>
+              <option value="Suggestion">Suggestion</option>
+              <option value="Safety/IPC">Safety/IPC</option>
+              <option value="Equipment/Supply">Equipment/Supply</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <select id="filterStatus" class="input-control" aria-label="Filter by Status">
+              <option value="All">All Statuses</option>
+              <option value="Open">Open</option>
+              <option value="In Review">In Review</option>
+              <option value="Resolved">Resolved</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <select id="filterUrgency" class="input-control" aria-label="Filter by Urgency">
+              <option value="All">All Urgencies</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Critical">Critical</option>
+            </select>
+          </div>
         </div>
 
-        <!-- Export / Import / Reset Bar -->
         <div class="action-bar">
-          <div class="btn-group">
-            <button type="button" class="btn btn-emerald btn-sm" id="exportCsvBtn">📥 Export CSV</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="exportJsonBtn">💾 Backup JSON</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="importJsonBtn">📤 Import / Merge JSON</button>
-            <input type="file" id="importFileInput" accept=".json" style="display:none;" />
-          </div>
-          <div class="btn-group">
-            <button type="button" class="btn btn-secondary btn-sm" id="clearFiltersBtn">Reset Filters</button>
-            <button type="button" class="btn btn-danger btn-sm" id="resetSampleBtn">↺ Reset Sample Data</button>
-          </div>
+          <span style="font-size:0.86rem; color:var(--text-muted); font-weight:600;">Click <strong>View / Update</strong> to manage status and committee notes.</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="clearFiltersBtn">Reset Filters</button>
         </div>
 
-        <!-- Table -->
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Date / Ticket ID</th>
-                <th>Subject &amp; Staff</th>
+                <th>Ticket ID / Date</th>
+                <th>Subject &amp; Submitter</th>
                 <th>Department</th>
                 <th>Category</th>
-                <th>Priority</th>
+                <th>Urgency</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
@@ -1354,142 +1221,63 @@ EKH Staffs Representative Committee
     </section>
 
     <!-- ============================================================
-         COMMITTEE TAB: SUMMARY & ANALYTICS DASHBOARD
-         ============================================================ -->
-    <section id="panel-dashboard" class="tab-panel" role="tabpanel">
-      <div class="confidentiality-banner">
-        <span style="font-size:1.25rem;">🛡️</span>
-        <div>
-          <strong>Confidentiality Notice (Offline Mode):</strong> Records in this single-file application are stored locally inside this browser profile. Staff in Submission Mode cannot view previous entries. For multi-device collection across Eka Kotebe Hospital, export JSON backups from collection devices and import/merge them on the designated committee computer.
-        </div>
-      </div>
-
-      <div class="action-bar no-print" style="border-top:none; padding-top:0; margin-bottom:14px;">
-        <div>
-          <h2 class="card-title">Executive Summary &amp; Analytics</h2>
-          <p class="card-subtitle">Live visual breakdown of staff feedback across Eka Kotebe Hospital.</p>
-        </div>
-        <div class="btn-group">
-          <button type="button" class="btn btn-primary btn-sm" id="printReportBtn">🖨️ Print Summary Report</button>
-        </div>
-      </div>
-
-      <!-- KPI Cards -->
-      <div class="kpi-grid">
-        <div class="kpi-card" style="--kpi-accent: var(--indigo);">
-          <div class="kpi-label">Total Submissions</div>
-          <div class="kpi-value" id="kpiTotal">0</div>
-          <div class="kpi-foot">All recorded entries</div>
-        </div>
-        <div class="kpi-card" style="--kpi-accent: var(--amber);">
-          <div class="kpi-label">Open / Pending</div>
-          <div class="kpi-value" id="kpiOpen">0</div>
-          <div class="kpi-foot">Awaiting review</div>
-        </div>
-        <div class="kpi-card" style="--kpi-accent: var(--sky);">
-          <div class="kpi-label">In Review</div>
-          <div class="kpi-value" id="kpiInReview">0</div>
-          <div class="kpi-foot">Active committee action</div>
-        </div>
-        <div class="kpi-card" style="--kpi-accent: var(--emerald);">
-          <div class="kpi-label">Resolved</div>
-          <div class="kpi-value" id="kpiResolved">0</div>
-          <div class="kpi-foot" id="kpiRateFoot">0% resolution rate</div>
-        </div>
-        <div class="kpi-card" style="--kpi-accent: var(--rose);">
-          <div class="kpi-label">Urgent / High</div>
-          <div class="kpi-value" id="kpiUrgent">0</div>
-          <div class="kpi-foot">High priority items</div>
-        </div>
-      </div>
-
-      <!-- Charts Grid -->
-      <div class="charts-grid">
-        <!-- Type Donut Chart -->
-        <div class="glass-card" style="margin-bottom:0;">
-          <div class="card-header">
-            <div>
-              <h3 class="card-title">Breakdown by Type</h3>
-              <p class="card-subtitle">Distribution of grievances, suggestions, comments &amp; compliments</p>
-            </div>
-          </div>
-          <div class="chart-box" id="chartTypeDonut"></div>
-        </div>
-
-        <!-- Status Bar Chart -->
-        <div class="glass-card" style="margin-bottom:0;">
-          <div class="card-header">
-            <div>
-              <h3 class="card-title">Breakdown by Status</h3>
-              <p class="card-subtitle">Current administrative resolution workflow</p>
-            </div>
-          </div>
-          <div class="chart-box" id="chartStatusBars"></div>
-        </div>
-
-        <!-- Department Horizontal Bars -->
-        <div class="glass-card" style="margin-bottom:0;">
-          <div class="card-header">
-            <div>
-              <h3 class="card-title">Submissions by Department</h3>
-              <p class="card-subtitle">Volume of feedback received per hospital unit</p>
-            </div>
-          </div>
-          <div class="chart-box" id="chartDeptBars"></div>
-        </div>
-
-        <!-- Monthly / Recent Trend -->
-        <div class="glass-card" style="margin-bottom:0;">
-          <div class="card-header">
-            <div>
-              <h3 class="card-title">Monthly Submission Trend</h3>
-              <p class="card-subtitle">Recent activity over the last 6 months</p>
-            </div>
-          </div>
-          <div class="chart-box" id="chartTrendLine"></div>
-        </div>
-      </div>
-
-      <!-- Quick Insights Panel -->
-      <div class="glass-card" style="margin-top:20px;">
-        <div class="card-header">
-          <div>
-            <h3 class="card-title">Quick Insights</h3>
-            <p class="card-subtitle">Automatically computed highlights for hospital leadership</p>
-          </div>
-        </div>
-        <div class="insights-grid" id="insightsContainer"></div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         COMMITTEE TAB: SECURITY & PIN SETTINGS
+         COMMITTEE TAB 3: SECURITY & SETTINGS (Clean 2-Column Layout)
          ============================================================ -->
     <section id="panel-settings" class="tab-panel" role="tabpanel">
-      <div class="glass-card" style="max-width:560px;">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Committee Access PIN Settings</h2>
-            <p class="card-subtitle">Default Committee PIN is <strong>2026</strong>. Change it anytime to restrict access to this portal.</p>
+      <div class="settings-grid">
+        <!-- Left Column: PIN Update Card -->
+        <div class="glass-card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🔐 Committee Access PIN</h2>
+              <p class="card-subtitle">Default PIN is <strong>2026</strong>. Update it regularly to restrict committee portal access.</p>
+            </div>
+          </div>
+          <form id="changePinForm">
+            <div class="form-group" style="margin-bottom:16px;">
+              <label for="currentPinInput">Current PIN</label>
+              <input type="password" id="currentPinInput" class="input-control" maxlength="10" placeholder="Enter current PIN" required />
+            </div>
+            <div class="form-group" style="margin-bottom:16px;">
+              <label for="newPinInput">New PIN (4–10 characters)</label>
+              <input type="password" id="newPinInput" class="input-control" maxlength="10" placeholder="Enter new PIN" required />
+            </div>
+            <div class="form-group" style="margin-bottom:22px;">
+              <label for="confirmNewPinInput">Confirm New PIN</label>
+              <input type="password" id="confirmNewPinInput" class="input-control" maxlength="10" placeholder="Re-enter new PIN" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Update Committee PIN</button>
+          </form>
+        </div>
+
+        <!-- Right Column: Data Backup & Restore + Danger Zone -->
+        <div class="settings-stack">
+          <div class="glass-card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">💾 Data Backup &amp; Restore</h2>
+                <p class="card-subtitle">Export offline reports or merge JSON backups collected from other devices.</p>
+              </div>
+            </div>
+            <div class="settings-btn-grid">
+              <button type="button" class="btn btn-emerald" id="exportCsvBtn">📥 Export CSV</button>
+              <button type="button" class="btn btn-secondary" id="exportJsonBtn">💾 Export JSON</button>
+              <button type="button" class="btn btn-secondary" id="importJsonBtn">📤 Import / Merge JSON</button>
+              <button type="button" class="btn btn-primary" id="printReportBtn">🖨️ Print Report</button>
+            </div>
+            <input type="file" id="importFileInput" accept=".json" style="display:none;" />
+          </div>
+
+          <div class="glass-card danger-card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" style="color:var(--rose);">⚠️ Danger Zone</h2>
+                <p class="card-subtitle">Permanently erase all stored grievances and feedback from this browser.</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-danger" id="clearAllDataBtn" style="width:100%;">🗑️ Clear All Data</button>
           </div>
         </div>
-        <form id="changePinForm">
-          <div class="form-group" style="margin-bottom:14px;">
-            <label for="currentPinInput">Current PIN</label>
-            <input type="password" id="currentPinInput" class="input-control" maxlength="10" placeholder="Enter current PIN" required />
-          </div>
-          <div class="form-group" style="margin-bottom:14px;">
-            <label for="newPinInput">New PIN (4–10 digits)</label>
-            <input type="password" id="newPinInput" class="input-control" maxlength="10" placeholder="Enter new PIN" required />
-          </div>
-          <div class="form-group" style="margin-bottom:18px;">
-            <label for="confirmNewPinInput">Confirm New PIN</label>
-            <input type="password" id="confirmNewPinInput" class="input-control" maxlength="10" placeholder="Re-enter new PIN" required />
-          </div>
-          <div class="form-actions" style="justify-content:flex-start; margin-top:0;">
-            <button type="submit" class="btn btn-primary">🔐 Update Committee PIN</button>
-          </div>
-        </form>
       </div>
     </section>
   </div>
@@ -1498,15 +1286,15 @@ EKH Staffs Representative Committee
        PIN UNLOCK MODAL
        ============================================================ -->
   <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
-    <div class="modal-dialog" style="max-width:390px; text-align:center;">
-      <div style="font-size:2rem; margin-bottom:6px;">🔐</div>
-      <h3 id="pinModalTitle" style="font-size:1.2rem; font-weight:800; margin-bottom:6px;">Committee Portal Access</h3>
-      <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:18px;">
-        Enter the Committee PIN to view analytics, manage cases, and export reports.
+    <div class="modal-dialog" style="max-width:400px; text-align:center;">
+      <div style="font-size:2.2rem; margin-bottom:6px;">🔐</div>
+      <h3 id="pinModalTitle" style="font-size:1.25rem; font-weight:800; margin-bottom:6px;">Committee Portal Access</h3>
+      <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:20px;">
+        Enter the Committee PIN to unlock the Summary Dashboard, Cases &amp; Management, and Settings.
       </p>
       <form id="pinUnlockForm">
         <input type="password" id="pinEntryInput" class="input-control pin-input" inputmode="numeric" maxlength="10" placeholder="••••" autocomplete="off" required />
-        <div id="pinErrorMsg" style="color:var(--rose); font-size:0.82rem; font-weight:700; min-height:18px; margin-bottom:10px;"></div>
+        <div id="pinErrorMsg" style="color:var(--rose); font-size:0.84rem; font-weight:700; min-height:20px; margin-bottom:12px;"></div>
         <div class="btn-group" style="justify-content:center;">
           <button type="button" class="btn btn-secondary btn-sm" id="pinCancelBtn">Cancel</button>
           <button type="submit" class="btn btn-primary btn-sm">Unlock Portal</button>
@@ -1516,26 +1304,26 @@ EKH Staffs Representative Committee
   </div>
 
   <!-- ============================================================
-       VIEW / EDIT DETAIL MODAL
+       VIEW / UPDATE CASE MODAL
        ============================================================ -->
   <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-dialog">
       <div class="modal-head">
         <div>
-          <h3 id="modalTitle" style="font-size:1.15rem; font-weight:800;">Feedback Details</h3>
+          <h3 id="modalTitle" style="font-size:1.2rem; font-weight:800;">Case Details</h3>
           <div id="modalMeta" class="sub-meta"></div>
         </div>
         <button class="modal-close" type="button" id="closeModalBtn" aria-label="Close modal">&times;</button>
       </div>
 
-      <div id="modalBadges" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;"></div>
+      <div id="modalBadges" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;"></div>
 
-      <label style="margin-bottom:6px;">Detailed Description</label>
+      <label style="margin-bottom:6px;">Submitted Details</label>
       <div id="modalDescription" class="detail-box"></div>
 
       <form id="adminUpdateForm">
         <input type="hidden" id="editEntryId" />
-        <div class="form-grid" style="grid-template-columns: 1fr 1fr; margin-bottom:14px;">
+        <div class="form-grid" style="grid-template-columns: 1fr 1fr; margin-bottom:16px;">
           <div class="form-group">
             <label for="editStatus">Update Status</label>
             <select id="editStatus" class="input-control">
@@ -1546,26 +1334,26 @@ EKH Staffs Representative Committee
             </select>
           </div>
           <div class="form-group">
-            <label for="editPriority">Priority</label>
-            <select id="editPriority" class="input-control">
+            <label for="editUrgency">Urgency Level</label>
+            <select id="editUrgency" class="input-control">
               <option value="Low">Low</option>
               <option value="Medium">Medium</option>
               <option value="High">High</option>
-              <option value="Urgent">Urgent</option>
+              <option value="Critical">Critical</option>
             </select>
           </div>
         </div>
 
         <div class="form-group">
-          <label for="editNotes">Administrative Resolution Notes</label>
-          <textarea id="editNotes" class="input-control" style="min-height:95px;" placeholder="Document actions taken, responsible unit, or follow-up plan..."></textarea>
+          <label for="editNotes">Committee Resolution Notes</label>
+          <textarea id="editNotes" class="input-control" style="min-height:100px;" placeholder="Document actions taken, responsible unit, or follow-up plan..."></textarea>
         </div>
 
         <div class="form-actions" style="justify-content:space-between;">
-          <button type="button" class="btn btn-danger btn-sm" id="modalDeleteBtn">🗑️ Delete Entry</button>
+          <button type="button" class="btn btn-danger btn-sm" id="modalDeleteBtn">🗑️ Delete Case</button>
           <div class="btn-group">
             <button type="button" class="btn btn-secondary btn-sm" id="modalCancelBtn">Cancel</button>
-            <button type="submit" class="btn btn-primary btn-sm">💾 Save Update</button>
+            <button type="submit" class="btn btn-primary btn-sm">💾 Save Changes</button>
           </div>
         </div>
       </form>
@@ -1577,8 +1365,8 @@ EKH Staffs Representative Committee
        ============================================================ -->
   <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
     <div class="modal-dialog" style="max-width:420px; text-align:center;">
-      <h3 id="confirmTitle" style="font-size:1.1rem; font-weight:800; margin-bottom:8px;">Confirm Action</h3>
-      <p id="confirmMessage" style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:20px;"></p>
+      <h3 id="confirmTitle" style="font-size:1.15rem; font-weight:800; margin-bottom:8px;">Confirm Action</h3>
+      <p id="confirmMessage" style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:22px;"></p>
       <div class="btn-group" style="justify-content:center;">
         <button type="button" class="btn btn-secondary btn-sm" id="confirmCancelBtn">Cancel</button>
         <button type="button" class="btn btn-danger btn-sm" id="confirmOkBtn">Confirm</button>
@@ -1589,29 +1377,18 @@ EKH Staffs Representative Committee
   <!-- TOAST CONTAINER -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <!-- FOOTER -->
   <footer>
-    Solomon Abebe (MD, MPH/RH) &bull; Eka Kotebe Hospital
+    Solomon Abebe (MD, MPH/RH)
   </footer>
 
   <script>
     (function () {
       "use strict";
 
-      const STORAGE_KEY = "eka_kotebe_feedback_v1";
-      const THEME_KEY = "eka_kotebe_theme_v1";
-      const PIN_KEY = "eka_kotebe_committee_pin_v1";
+      const STORAGE_KEY = "eka_kotebe_staff_voice_v2";
+      const THEME_KEY = "eka_kotebe_theme_v2";
+      const PIN_KEY = "eka_kotebe_committee_pin_v2";
       const DEFAULT_PIN = "2026";
-
-      // ------------------------------------------------------------
-      // Realistic Pre-loaded Sample Data (Relative to recent months)
-      // ------------------------------------------------------------
-      function monthsAgoISO(monthsAgo, day) {
-        const d = new Date();
-        d.setMonth(d.getMonth() - monthsAgo);
-        d.setDate(Math.min(day, 28));
-        return d.toISOString().split("T")[0];
-      }
 
       const SAMPLE_DATA = [
         {
@@ -1619,91 +1396,72 @@ EKH Staffs Representative Committee
           name: "Anonymous",
           isAnonymous: true,
           department: "Gynecology & Obstetrics",
-          type: "Grievance",
-          priority: "Urgent",
-          subject: "Night-shift fetal monitoring equipment shortage",
-          description: "During peak night shifts in the labor ward, two CTG monitors require calibration, causing delays in high-risk obstetric monitoring. Requesting urgent biomedical engineering inspection and backup units.",
-          date: monthsAgoISO(0, 14),
+          category: "Equipment/Supply",
+          urgency: "Critical",
+          subject: "Night-shift fetal monitoring equipment calibration",
+          details: "Two CTG monitors in the labor ward need calibration, causing delays during high-risk obstetric monitoring at night. Requesting biomedical engineering review.",
+          date: "2026-12-16",
           status: "Open",
           adminNotes: ""
         },
         {
           id: "EKH-2026-1002",
-          name: "Dr. Dawit Tesfaye",
+          name: "Dr. Dawit Tesfaye • 0911-234567",
           isAnonymous: false,
           department: "Emergency",
-          type: "Suggestion",
-          priority: "High",
-          subject: "Color-coded rapid triage wristband workflow",
-          description: "Introducing standardized red/yellow/green wristbands at the Emergency intake desk would speed up handoffs between triage nurses and duty physicians during mass casualty or high-volume evenings.",
-          date: monthsAgoISO(0, 8),
+          category: "Suggestion",
+          urgency: "High",
+          subject: "Color-coded rapid triage wristbands",
+          details: "Introducing standardized red/yellow/green wristbands at Emergency intake would speed up handoffs between triage nurses and duty physicians.",
+          date: "2026-12-12",
           status: "In Review",
           adminNotes: "Shared with Emergency Department Head for feasibility review."
         },
         {
           id: "EKH-2026-1003",
-          name: "Sr. Hiwot Kebede",
-          isAnonymous: false,
-          department: "Clothing Supply & Quality Monitoring",
-          type: "Grievance",
-          priority: "Medium",
-          subject: "Delay in surgical scrub replenishment for morning shift",
-          description: "Fresh scrubs for the morning rotation have arrived 30–40 minutes late on several occasions this month. Adjusting the laundry dispatch schedule to 6:30 AM would prevent handover delays.",
-          date: monthsAgoISO(1, 22),
-          status: "Resolved",
-          adminNotes: "Laundry dispatch moved to 6:15 AM. Verified on-time delivery for 2 consecutive weeks."
-        },
-        {
-          id: "EKH-2026-1004",
-          name: "Ato Samuel Girma",
-          isAnonymous: false,
-          department: "Pharmacy",
-          type: "Comment",
-          priority: "Low",
-          subject: "Improved stock-out communication board",
-          description: "The new weekly essential medicines bulletin emailed to inpatient wards has noticeably reduced unnecessary patient trips to the pharmacy window.",
-          date: monthsAgoISO(1, 10),
-          status: "Resolved",
-          adminNotes: "Positive feedback noted and shared with the Pharmacy Logistics team."
-        },
-        {
-          id: "EKH-2026-1005",
           name: "Anonymous",
           isAnonymous: true,
           department: "Inpatient",
-          type: "Suggestion",
-          priority: "Medium",
-          subject: "Dedicated quiet hours signage in adult medical wards",
-          description: "Posting clear bilingual (Amharic/English) quiet-hour guidelines near ward entrances could help reduce noise and improve patient recovery and staff documentation focus.",
-          date: monthsAgoISO(2, 18),
-          status: "Open",
-          adminNotes: ""
+          category: "Safety/IPC",
+          urgency: "High",
+          subject: "Sharps container replacement schedule in Ward B",
+          details: "Sharps boxes near the nursing station fill up before the evening collection round. Adding a midday pickup will improve IPC safety.",
+          date: "2026-12-08",
+          status: "Resolved",
+          adminNotes: "Midday waste collection round added and verified."
         },
         {
-          id: "EKH-2026-1006",
-          name: "W/ro Meron Alemu",
+          id: "EKH-2026-1004",
+          name: "Sr. Hiwot Kebede",
           isAnonymous: false,
-          department: "Outpatient",
-          type: "Compliment",
-          priority: "Low",
-          subject: "Appreciation for Outpatient reception queue management",
-          description: "The reception team handled Monday's high patient volume with remarkable patience and clarity, ensuring elderly patients and pregnant mothers were prioritized respectfully.",
-          date: monthsAgoISO(3, 12),
+          department: "Clothing Supply & Quality Monitoring",
+          category: "Grievance",
+          urgency: "Medium",
+          subject: "Delay in surgical scrub replenishment",
+          details: "Fresh scrubs for the morning rotation arrived late twice this week. Adjusting dispatch to 6:15 AM would prevent handover delays.",
+          date: "2026-12-02",
+          status: "Resolved",
+          adminNotes: "Laundry dispatch moved to 6:15 AM."
+        },
+        {
+          id: "EKH-2026-1005",
+          name: "Ato Samuel Girma",
+          isAnonymous: false,
+          department: "Pharmacy",
+          category: "Comment",
+          urgency: "Low",
+          subject: "Positive feedback on weekly stock bulletin",
+          details: "The new weekly essential medicines bulletin shared with wards has significantly reduced unnecessary trips to the pharmacy window.",
+          date: "2026-11-26",
           status: "Closed",
-          adminNotes: "Commendation forwarded to Outpatient Directorate."
+          adminNotes: "Shared with Pharmacy Logistics team."
         }
       ];
 
-      // ------------------------------------------------------------
-      // State
-      // ------------------------------------------------------------
       let records = [];
       let confirmCallback = null;
       let isCommitteeUnlocked = false;
 
-      // ------------------------------------------------------------
-      // DOM References
-      // ------------------------------------------------------------
       const els = {
         themeToggle: document.getElementById("themeToggle"),
         themeIcon: document.getElementById("themeIcon"),
@@ -1711,11 +1469,11 @@ EKH Staffs Representative Committee
         committeeLockBtn: document.getElementById("committeeLockBtn"),
         lockIcon: document.getElementById("lockIcon"),
         lockLabel: document.getElementById("lockLabel"),
-        committeeNavTabs: document.getElementById("committeeNavTabs"),
+        committeeNavShell: document.getElementById("committeeNavShell"),
         tabBtns: document.querySelectorAll(".tab-btn"),
         tabPanels: document.querySelectorAll(".tab-panel"),
         navRecordCount: document.getElementById("navRecordCount"),
-        // Form & Ticket Confirmation
+        // Staff Form
         submitFormCard: document.getElementById("submitFormCard"),
         ticketConfirmCard: document.getElementById("ticketConfirmCard"),
         generatedTicketId: document.getElementById("generatedTicketId"),
@@ -1723,51 +1481,48 @@ EKH Staffs Representative Committee
         feedbackForm: document.getElementById("feedbackForm"),
         isAnonymous: document.getElementById("isAnonymous"),
         staffName: document.getElementById("staffName"),
-        entryDate: document.getElementById("entryDate"),
         department: document.getElementById("department"),
-        entryType: document.getElementById("entryType"),
-        priority: document.getElementById("priority"),
+        entryCategory: document.getElementById("entryCategory"),
+        entryUrgency: document.getElementById("entryUrgency"),
         subject: document.getElementById("subject"),
-        description: document.getElementById("description"),
-        // Records
+        details: document.getElementById("details"),
+        // Dashboard
+        kpiTotal: document.getElementById("kpiTotal"),
+        kpiOpen: document.getElementById("kpiOpen"),
+        kpiOpenFoot: document.getElementById("kpiOpenFoot"),
+        kpiResolved: document.getElementById("kpiResolved"),
+        kpiRateFoot: document.getElementById("kpiRateFoot"),
+        kpiCritical: document.getElementById("kpiCritical"),
+        chartCategoryBars: document.getElementById("chartCategoryBars"),
+        chartStatusDonut: document.getElementById("chartStatusDonut"),
+        chartDeptBars: document.getElementById("chartDeptBars"),
+        dashPrintBtn: document.getElementById("dashPrintBtn"),
+        // Cases & Management
         searchInput: document.getElementById("searchInput"),
-        filterType: document.getElementById("filterType"),
+        filterCategory: document.getElementById("filterCategory"),
         filterStatus: document.getElementById("filterStatus"),
-        filterDepartment: document.getElementById("filterDepartment"),
-        filterPriority: document.getElementById("filterPriority"),
+        filterUrgency: document.getElementById("filterUrgency"),
         filteredCountLabel: document.getElementById("filteredCountLabel"),
         recordsTableBody: document.getElementById("recordsTableBody"),
         clearFiltersBtn: document.getElementById("clearFiltersBtn"),
-        resetSampleBtn: document.getElementById("resetSampleBtn"),
+        // Security & Settings
+        changePinForm: document.getElementById("changePinForm"),
+        currentPinInput: document.getElementById("currentPinInput"),
+        newPinInput: document.getElementById("newPinInput"),
+        confirmNewPinInput: document.getElementById("confirmNewPinInput"),
         exportCsvBtn: document.getElementById("exportCsvBtn"),
         exportJsonBtn: document.getElementById("exportJsonBtn"),
         importJsonBtn: document.getElementById("importJsonBtn"),
         importFileInput: document.getElementById("importFileInput"),
         printReportBtn: document.getElementById("printReportBtn"),
         printTimestamp: document.getElementById("printTimestamp"),
-        // Dashboard
-        kpiTotal: document.getElementById("kpiTotal"),
-        kpiOpen: document.getElementById("kpiOpen"),
-        kpiInReview: document.getElementById("kpiInReview"),
-        kpiResolved: document.getElementById("kpiResolved"),
-        kpiRateFoot: document.getElementById("kpiRateFoot"),
-        kpiUrgent: document.getElementById("kpiUrgent"),
-        chartTypeDonut: document.getElementById("chartTypeDonut"),
-        chartStatusBars: document.getElementById("chartStatusBars"),
-        chartDeptBars: document.getElementById("chartDeptBars"),
-        chartTrendLine: document.getElementById("chartTrendLine"),
-        insightsContainer: document.getElementById("insightsContainer"),
-        // PIN Modal & Security Settings
+        clearAllDataBtn: document.getElementById("clearAllDataBtn"),
+        // Modals
         pinModal: document.getElementById("pinModal"),
         pinUnlockForm: document.getElementById("pinUnlockForm"),
         pinEntryInput: document.getElementById("pinEntryInput"),
         pinErrorMsg: document.getElementById("pinErrorMsg"),
         pinCancelBtn: document.getElementById("pinCancelBtn"),
-        changePinForm: document.getElementById("changePinForm"),
-        currentPinInput: document.getElementById("currentPinInput"),
-        newPinInput: document.getElementById("newPinInput"),
-        confirmNewPinInput: document.getElementById("confirmNewPinInput"),
-        // Detail Modal
         detailModal: document.getElementById("detailModal"),
         closeModalBtn: document.getElementById("closeModalBtn"),
         modalCancelBtn: document.getElementById("modalCancelBtn"),
@@ -1779,9 +1534,8 @@ EKH Staffs Representative Committee
         adminUpdateForm: document.getElementById("adminUpdateForm"),
         editEntryId: document.getElementById("editEntryId"),
         editStatus: document.getElementById("editStatus"),
-        editPriority: document.getElementById("editPriority"),
+        editUrgency: document.getElementById("editUrgency"),
         editNotes: document.getElementById("editNotes"),
-        // Confirm Modal
         confirmModal: document.getElementById("confirmModal"),
         confirmTitle: document.getElementById("confirmTitle"),
         confirmMessage: document.getElementById("confirmMessage"),
@@ -1790,11 +1544,11 @@ EKH Staffs Representative Committee
         toastContainer: document.getElementById("toastContainer")
       };
 
-      // ------------------------------------------------------------
-      // Utilities & PIN Helpers
-      // ------------------------------------------------------------
-      function escapeHTML(str) {
-        return String(str || "")
+      // ============================================================
+      // HELPER FUNCTIONS (All properly defined)
+      // ============================================================
+      function escapeHtml(str) {
+        return String(str ?? "")
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
@@ -1806,7 +1560,7 @@ EKH Staffs Representative Committee
         return new Date().toISOString().split("T")[0];
       }
 
-      function generateId() {
+      function generateTicketId() {
         const year = new Date().getFullYear();
         const nums = records.map(r => {
           const parts = String(r.id || "").split("-");
@@ -1816,63 +1570,19 @@ EKH Staffs Representative Committee
         return `EKH-${year}-${String(next).padStart(4, "0")}`;
       }
 
-      function getCommitteePin() {
-        return localStorage.getItem(PIN_KEY) || DEFAULT_PIN;
-      }
-
-      function setModeUI(unlocked) {
-        isCommitteeUnlocked = unlocked;
-        if (unlocked) {
-          els.committeeNavTabs.classList.remove("hidden");
-          els.committeeLockBtn.classList.add("unlocked");
-          els.lockIcon.textContent = "🔓";
-          els.lockLabel.textContent = "Lock & Return to Staff View";
-          els.tabBtns.forEach(b => {
-            const active = b.dataset.tab === "dashboard";
-            b.classList.toggle("active", active);
-            b.setAttribute("aria-selected", active ? "true" : "false");
-          });
-          els.tabPanels.forEach(p => p.classList.toggle("active", p.id === "panel-dashboard"));
-          refreshAll();
-        } else {
-          els.committeeNavTabs.classList.add("hidden");
-          els.committeeLockBtn.classList.remove("unlocked");
-          els.lockIcon.textContent = "🔒";
-          els.lockLabel.textContent = "Committee Portal";
-          els.tabPanels.forEach(p => p.classList.toggle("active", p.id === "panel-submit"));
-          els.submitFormCard.classList.remove("hidden");
-          els.ticketConfirmCard.classList.add("hidden");
-        }
-      }
-
-      // ------------------------------------------------------------
-      // Theme, Toast & Custom Confirm Modal Helpers
-      // ------------------------------------------------------------
       function applyTheme(theme) {
-        const validTheme = theme === "dark" ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", validTheme);
-        try {
-          localStorage.setItem(THEME_KEY, validTheme);
-        } catch (err) {
-          console.warn("Unable to persist theme:", err);
-        }
-        if (els.themeIcon && els.themeLabel) {
-          if (validTheme === "dark") {
-            els.themeIcon.textContent = "☀️";
-            els.themeLabel.textContent = "Light Mode";
-          } else {
-            els.themeIcon.textContent = "🌙";
-            els.themeLabel.textContent = "Dark Mode";
-          }
-        }
+        const valid = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", valid);
+        try { localStorage.setItem(THEME_KEY, valid); } catch (e) {}
+        els.themeIcon.textContent = valid === "dark" ? "☀️" : "🌙";
+        els.themeLabel.textContent = valid === "dark" ? "Light Mode" : "Dark Mode";
       }
 
       function showToast(message, type = "success") {
-        if (!els.toastContainer) return;
         const toast = document.createElement("div");
         toast.className = `toast ${type}`;
         const icon = type === "error" ? "⚠️" : type === "info" ? "ℹ️" : "✅";
-        toast.innerHTML = `<span>${icon}</span><span>${escapeHTML(message)}</span>`;
+        toast.innerHTML = `<span>${icon}</span><span>${escapeHtml(message)}</span>`;
         els.toastContainer.appendChild(toast);
         setTimeout(() => {
           toast.style.opacity = "0";
@@ -1894,22 +1604,53 @@ EKH Staffs Representative Committee
         confirmCallback = null;
       }
 
-      // ------------------------------------------------------------
-      // Data Persistence
-      // ------------------------------------------------------------
+      function getCommitteePin() {
+        try { return localStorage.getItem(PIN_KEY) || DEFAULT_PIN; } catch (e) { return DEFAULT_PIN; }
+      }
+
+      function setModeUI(unlocked) {
+        isCommitteeUnlocked = unlocked;
+        if (unlocked) {
+          els.committeeNavShell.classList.remove("hidden");
+          els.committeeLockBtn.classList.add("unlocked");
+          els.lockIcon.textContent = "🔓";
+          els.lockLabel.textContent = "Lock & Return to Staff View";
+          switchTab("dashboard");
+          refreshAll();
+        } else {
+          els.committeeNavShell.classList.add("hidden");
+          els.committeeLockBtn.classList.remove("unlocked");
+          els.lockIcon.textContent = "🔒";
+          els.lockLabel.textContent = "Committee Portal";
+          els.tabPanels.forEach(p => p.classList.toggle("active", p.id === "panel-submit"));
+          els.submitFormCard.classList.remove("hidden");
+          els.ticketConfirmCard.classList.add("hidden");
+        }
+      }
+
+      function switchTab(tabName) {
+        els.tabBtns.forEach(b => {
+          const active = b.dataset.tab === tabName;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        els.tabPanels.forEach(p => {
+          p.classList.toggle("active", p.id === `panel-${tabName}`);
+        });
+        if (tabName === "dashboard") renderDashboard();
+        if (tabName === "records") renderRecords();
+      }
+
+      // ============================================================
+      // DATA PERSISTENCE
+      // ============================================================
       function loadRecords() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
             if (Array.isArray(parsed)) {
-              // Normalize legacy statuses to Open / In Review / Resolved / Closed
-              records = parsed.map(r => {
-                if (r.status === "Pending") r.status = "Open";
-                if (r.status === "Under Review") r.status = "In Review";
-                if (r.status === "Dismissed") r.status = "Closed";
-                return r;
-              });
+              records = parsed;
               return;
             }
           }
@@ -1924,46 +1665,155 @@ EKH Staffs Representative Committee
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
         } catch (err) {
-          showToast("Storage limit reached or unavailable.", "error");
+          showToast("Storage unavailable or full.", "error");
         }
         els.navRecordCount.textContent = records.length;
       }
 
-      // ------------------------------------------------------------
-      // Badge Helpers
-      // ------------------------------------------------------------
-      function typeBadge(type) {
-        const cls = "badge-" + type.toLowerCase();
-        return `<span class="badge ${cls}">${escapeHTML(type)}</span>`;
+      // ============================================================
+      // BADGE HELPERS
+      // ============================================================
+      function categoryBadge(cat) {
+        const map = {
+          "Grievance": "badge-grievance",
+          "Comment": "badge-comment",
+          "Suggestion": "badge-suggestion",
+          "Safety/IPC": "badge-safety",
+          "Equipment/Supply": "badge-equipment",
+          "Other": "badge-other"
+        };
+        return `<span class="badge ${map[cat] || "badge-other"}">${escapeHtml(cat)}</span>`;
       }
 
       function statusBadge(status) {
-        const cls = "badge-" + status.toLowerCase().replace(/\s+/g, "-");
-        return `<span class="badge ${cls}">${escapeHTML(status)}</span>`;
+        const cls = "badge-" + String(status).toLowerCase().replace(/\s+/g, "-");
+        return `<span class="badge ${cls}">${escapeHtml(status)}</span>`;
       }
 
-      function prioritySpan(priority) {
-        const cls = "priority-" + priority.toLowerCase();
-        return `<span class="${cls}">${escapeHTML(priority)}</span>`;
+      function urgencySpan(u) {
+        const cls = "urgency-" + String(u).toLowerCase();
+        return `<span class="${cls}">${escapeHtml(u)}</span>`;
       }
 
-      // ------------------------------------------------------------
-      // Render Records Table
-      // ------------------------------------------------------------
+      // ============================================================
+      // RENDER SUMMARY DASHBOARD & SVG CHARTS
+      // ============================================================
+      function renderDashboard() {
+        const total = records.length;
+        const openCount = records.filter(r => r.status === "Open" || r.status === "In Review").length;
+        const resolvedCount = records.filter(r => r.status === "Resolved" || r.status === "Closed").length;
+        const criticalCount = records.filter(r => r.urgency === "Critical" || r.urgency === "High").length;
+        const rate = total ? Math.round((resolvedCount / total) * 100) : 0;
+
+        els.kpiTotal.textContent = total;
+        els.kpiOpen.textContent = openCount;
+        els.kpiOpenFoot.textContent = `${records.filter(r => r.status === "In Review").length} currently in review`;
+        els.kpiResolved.textContent = resolvedCount;
+        els.kpiRateFoot.textContent = `${rate}% resolution rate`;
+        els.kpiCritical.textContent = criticalCount;
+
+        // 1. Bar Chart by Category (SVG)
+        const categories = ["Grievance", "Comment", "Suggestion", "Safety/IPC", "Equipment/Supply", "Other"];
+        const catColors = {
+          "Grievance": "#e11d48",
+          "Comment": "#0284c7",
+          "Suggestion": "#4f46e5",
+          "Safety/IPC": "#d97706",
+          "Equipment/Supply": "#0d9488",
+          "Other": "#64748b"
+        };
+        const catCounts = {};
+        categories.forEach(c => { catCounts[c] = 0; });
+        records.forEach(r => { if (catCounts[r.category] !== undefined) catCounts[r.category]++; });
+        const maxCat = Math.max(1, ...Object.values(catCounts));
+
+        els.chartCategoryBars.innerHTML = `<div class="bar-list">
+          ${categories.map(c => {
+            const cnt = catCounts[c];
+            const pct = Math.round((cnt / maxCat) * 100);
+            return `
+              <div class="bar-row">
+                <div class="bar-meta"><span>${escapeHtml(c)}</span><span>${cnt}</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${catColors[c]};"></div></div>
+              </div>`;
+          }).join("")}
+        </div>`;
+
+        // 2. Donut Chart by Status (SVG)
+        const statusColors = { "Open": "#f59e0b", "In Review": "#4f46e5", "Resolved": "#10b981", "Closed": "#64748b" };
+        const statusCounts = { "Open": 0, "In Review": 0, "Resolved": 0, "Closed": 0 };
+        records.forEach(r => { if (statusCounts[r.status] !== undefined) statusCounts[r.status]++; });
+
+        const radius = 58;
+        const circumference = 2 * Math.PI * radius;
+        let offset = 0;
+        const segs = Object.entries(statusCounts).map(([label, count]) => {
+          const frac = total ? count / total : 0;
+          const dash = frac * circumference;
+          const seg = `<circle cx="80" cy="80" r="${radius}" fill="none" stroke="${statusColors[label]}" stroke-width="20"
+            stroke-dasharray="${dash} ${circumference - dash}" stroke-dashoffset="${-offset}"
+            transform="rotate(-90 80 80)" style="transition: stroke-dasharray 0.5s ease;" />`;
+          offset += dash;
+          return seg;
+        }).join("");
+
+        els.chartStatusDonut.innerHTML = `
+          <div class="donut-wrap">
+            <svg width="168" height="168" viewBox="0 0 160 160" role="img" aria-label="Cases by status donut chart">
+              <circle cx="80" cy="80" r="${radius}" fill="none" stroke="var(--border)" stroke-width="20" />
+              ${segs}
+              <text x="80" y="76" text-anchor="middle" fill="var(--text-primary)" font-size="22" font-weight="800">${total}</text>
+              <text x="80" y="96" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">Cases</text>
+            </svg>
+            <div class="legend-list">
+              ${Object.entries(statusCounts).map(([label, count]) => `
+                <div class="legend-item">
+                  <span class="legend-left">
+                    <span class="legend-dot" style="background:${statusColors[label]}"></span>
+                    ${escapeHtml(label)}
+                  </span>
+                  <span>${count} (${total ? Math.round((count / total) * 100) : 0}%)</span>
+                </div>`).join("")}
+            </div>
+          </div>`;
+
+        // 3. Department Breakdown
+        const deptCounts = {};
+        records.forEach(r => { deptCounts[r.department] = (deptCounts[r.department] || 0) + 1; });
+        const sortedDepts = Object.entries(deptCounts).sort((a, b) => b[1] - a[1]);
+        const maxDept = sortedDepts.length ? sortedDepts[0][1] : 1;
+
+        if (!sortedDepts.length) {
+          els.chartDeptBars.innerHTML = `<div class="empty-state">No department data available yet.</div>`;
+        } else {
+          els.chartDeptBars.innerHTML = `<div class="bar-list">
+            ${sortedDepts.map(([dept, count]) => {
+              const pct = Math.round((count / maxDept) * 100);
+              return `
+                <div class="bar-row">
+                  <div class="bar-meta"><span>${escapeHtml(dept)}</span><span>${count} ${count === 1 ? "case" : "cases"}</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:linear-gradient(90deg, var(--teal), var(--indigo));"></div></div>
+                </div>`;
+            }).join("")}
+          </div>`;
+        }
+      }
+
+      // ============================================================
+      // RENDER CASES & MANAGEMENT TABLE
+      // ============================================================
       function getFilteredRecords() {
         const q = els.searchInput.value.trim().toLowerCase();
-        const type = els.filterType.value;
+        const cat = els.filterCategory.value;
         const status = els.filterStatus.value;
-        const dept = els.filterDepartment.value;
-        const priority = els.filterPriority.value;
+        const urgency = els.filterUrgency.value;
 
         return records.filter(r => {
-          if (type !== "All" && r.type !== type) return false;
+          if (cat !== "All" && r.category !== cat) return false;
           if (status !== "All" && r.status !== status) return false;
-          if (dept !== "All" && r.department !== dept) return false;
-          if (priority !== "All" && r.priority !== priority) return false;
+          if (urgency !== "All" && r.urgency !== urgency) return false;
           if (q) {
-            const hay = `${r.id} ${r.name} ${r.department} ${r.subject} ${r.description} ${r.adminNotes || ""}`.toLowerCase();
+            const hay = `${r.id} ${r.name} ${r.department} ${r.category} ${r.subject} ${r.details} ${r.adminNotes || ""}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -1972,16 +1822,16 @@ EKH Staffs Representative Committee
 
       function renderRecords() {
         const filtered = getFilteredRecords();
-        els.filteredCountLabel.textContent = `${filtered.length} ${filtered.length === 1 ? "entry" : "entries"} shown`;
+        els.filteredCountLabel.textContent = `${filtered.length} ${filtered.length === 1 ? "case" : "cases"} shown`;
         els.navRecordCount.textContent = records.length;
 
-        if (filtered.length === 0) {
+        if (!filtered.length) {
           els.recordsTableBody.innerHTML = `
             <tr>
               <td colspan="7" class="empty-state">
-                <div style="font-size:2rem; margin-bottom:8px;">📭</div>
-                <strong>No matching records found.</strong>
-                <div style="font-size:0.84rem; margin-top:4px;">Try adjusting your filters or submit new staff feedback.</div>
+                <div style="font-size:2.2rem; margin-bottom:8px;">📭</div>
+                <strong>No matching cases found.</strong>
+                <div style="font-size:0.86rem; margin-top:4px;">Adjust your filters or wait for new staff submissions.</div>
               </td>
             </tr>`;
           return;
@@ -1990,216 +1840,44 @@ EKH Staffs Representative Committee
         els.recordsTableBody.innerHTML = filtered.map(r => `
           <tr>
             <td>
-              <strong>${escapeHTML(r.date)}</strong>
-              <div class="sub-meta">${escapeHTML(r.id)}</div>
+              <strong>${escapeHtml(r.id)}</strong>
+              <div class="sub-meta">${escapeHtml(r.date)}</div>
             </td>
             <td class="subject-cell">
-              ${escapeHTML(r.subject)}
-              <div class="sub-meta">${r.isAnonymous ? "🔒 Anonymous" : "👤 " + escapeHTML(r.name)}</div>
+              ${escapeHtml(r.subject)}
+              <div class="sub-meta">${r.isAnonymous ? "🔒 Anonymous" : "👤 " + escapeHtml(r.name)}</div>
             </td>
-            <td>${escapeHTML(r.department)}</td>
-            <td>${typeBadge(r.type)}</td>
-            <td>${prioritySpan(r.priority)}</td>
+            <td>${escapeHtml(r.department)}</td>
+            <td>${categoryBadge(r.category)}</td>
+            <td>${urgencySpan(r.urgency)}</td>
             <td>${statusBadge(r.status)}</td>
             <td>
-              <div style="display:flex; gap:6px;">
-                <button class="btn btn-secondary btn-sm" type="button" data-action="view" data-id="${escapeHTML(r.id)}">View</button>
-                <button class="btn btn-danger btn-sm" type="button" data-action="delete" data-id="${escapeHTML(r.id)}" title="Delete">✕</button>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-secondary btn-sm" type="button" data-action="view" data-id="${escapeHtml(r.id)}">View / Update</button>
+                <button class="btn btn-danger btn-sm" type="button" data-action="delete" data-id="${escapeHtml(r.id)}" title="Delete">Delete</button>
               </div>
             </td>
-          </tr>
-        `).join("");
-      }
-
-      // ------------------------------------------------------------
-      // Render Dashboard & Pure SVG Charts
-      // ------------------------------------------------------------
-      function renderDashboard() {
-        const total = records.length;
-        const openCount = records.filter(r => r.status === "Open").length;
-        const inReviewCount = records.filter(r => r.status === "In Review").length;
-        const resolvedCount = records.filter(r => r.status === "Resolved").length;
-        const urgentCount = records.filter(r => r.priority === "Urgent" || r.priority === "High").length;
-        const rate = total ? Math.round((resolvedCount / total) * 100) : 0;
-
-        els.kpiTotal.textContent = total;
-        els.kpiOpen.textContent = openCount;
-        els.kpiInReview.textContent = inReviewCount;
-        els.kpiResolved.textContent = resolvedCount;
-        els.kpiRateFoot.textContent = `${rate}% resolution rate`;
-        els.kpiUrgent.textContent = urgentCount;
-
-        // 1. Type Donut SVG
-        const typeColors = {
-          Grievance: "#e11d48",
-          Suggestion: "#4f46e5",
-          Comment: "#0284c7",
-          Compliment: "#10b981"
-        };
-        const typeCounts = { Grievance: 0, Suggestion: 0, Comment: 0, Compliment: 0 };
-        records.forEach(r => { if (typeCounts[r.type] !== undefined) typeCounts[r.type]++; });
-
-        const radius = 58;
-        const circumference = 2 * Math.PI * radius;
-        let offset = 0;
-        const segments = Object.entries(typeCounts).map(([label, count]) => {
-          const frac = total ? count / total : 0;
-          const dash = frac * circumference;
-          const seg = `<circle cx="80" cy="80" r="${radius}" fill="none" stroke="${typeColors[label]}" stroke-width="20"
-            stroke-dasharray="${dash} ${circumference - dash}" stroke-dashoffset="${-offset}"
-            transform="rotate(-90 80 80)" style="transition: stroke-dasharray 0.5s ease;" />`;
-          offset += dash;
-          return seg;
-        }).join("");
-
-        els.chartTypeDonut.innerHTML = `
-          <div class="donut-wrap">
-            <svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Feedback breakdown by type">
-              <circle cx="80" cy="80" r="${radius}" fill="none" stroke="var(--border)" stroke-width="20" />
-              ${segments}
-              <text x="80" y="76" text-anchor="middle" fill="var(--text-primary)" font-size="22" font-weight="800">${total}</text>
-              <text x="80" y="96" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">Entries</text>
-            </svg>
-            <div class="legend-list">
-              ${Object.entries(typeCounts).map(([label, count]) => `
-                <div class="legend-item">
-                  <span class="legend-left">
-                    <span class="legend-dot" style="background:${typeColors[label]}"></span>
-                    ${label}
-                  </span>
-                  <span>${count} (${total ? Math.round((count / total) * 100) : 0}%)</span>
-                </div>
-              `).join("")}
-            </div>
-          </div>`;
-
-        // 2. Status Bars
-        const statusColors = {
-          Open: "linear-gradient(90deg, #f59e0b, #d97706)",
-          "In Review": "linear-gradient(90deg, #6366f1, #4f46e5)",
-          Resolved: "linear-gradient(90deg, #10b981, #059669)",
-          Closed: "linear-gradient(90deg, #94a3b8, #64748b)"
-        };
-        const statusCounts = { Open: 0, "In Review": 0, Resolved: 0, Closed: 0 };
-        records.forEach(r => { if (statusCounts[r.status] !== undefined) statusCounts[r.status]++; });
-
-        els.chartStatusBars.innerHTML = `<div class="bar-list">
-          ${Object.entries(statusCounts).map(([label, count]) => {
-            const pct = total ? Math.round((count / total) * 100) : 0;
-            return `
-              <div class="bar-row">
-                <div class="bar-meta"><span>${label}</span><span>${count} (${pct}%)</span></div>
-                <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${statusColors[label]};"></div></div>
-              </div>`;
-          }).join("")}
-        </div>`;
-
-        // 3. Department Horizontal Bars
-        const deptCounts = {};
-        records.forEach(r => { deptCounts[r.department] = (deptCounts[r.department] || 0) + 1; });
-        const sortedDepts = Object.entries(deptCounts).sort((a, b) => b[1] - a[1]);
-        const maxDept = sortedDepts.length ? sortedDepts[0][1] : 1;
-
-        if (!sortedDepts.length) {
-          els.chartDeptBars.innerHTML = `<div class="empty-state">No department data available.</div>`;
-        } else {
-          els.chartDeptBars.innerHTML = `<div class="bar-list">
-            ${sortedDepts.slice(0, 6).map(([dept, count]) => {
-              const pct = Math.round((count / maxDept) * 100);
-              return `
-                <div class="bar-row">
-                  <div class="bar-meta"><span>${escapeHTML(dept)}</span><span>${count}</span></div>
-                  <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:linear-gradient(90deg, var(--teal), var(--indigo));"></div></div>
-                </div>`;
-            }).join("")}
-          </div>`;
-        }
-
-        // 4. Monthly Trend SVG Line/Area Chart (Last 6 Months)
-        const monthBuckets = [];
-        const now = new Date();
-        for (let i = 5; i >= 0; i--) {
-          const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-          const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-          const label = d.toLocaleString("en-US", { month: "short" });
-          monthBuckets.push({ key, label, count: 0 });
-        }
-        records.forEach(r => {
-          const mk = (r.date || "").slice(0, 7);
-          const bucket = monthBuckets.find(b => b.key === mk);
-          if (bucket) bucket.count++;
-        });
-
-        const maxTrend = Math.max(1, ...monthBuckets.map(b => b.count));
-        const W = 380, H = 175, padX = 34, padY = 24;
-        const stepX = (W - padX * 2) / (monthBuckets.length - 1);
-        const pts = monthBuckets.map((b, i) => {
-          const x = padX + i * stepX;
-          const y = H - padY - ((b.count / maxTrend) * (H - padY * 2));
-          return { x, y, ...b };
-        });
-        const linePath = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
-        const areaPath = `${linePath} L ${pts[pts.length - 1].x} ${H - padY} L ${pts[0].x} ${H - padY} Z`;
-
-        els.chartTrendLine.innerHTML = `
-          <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; max-height:210px;" role="img" aria-label="Monthly submission trend">
-            <defs>
-              <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#0d9488" stop-opacity="0.35" />
-                <stop offset="100%" stop-color="#0d9488" stop-opacity="0.02" />
-              </linearGradient>
-            </defs>
-            <line x1="${padX}" y1="${H - padY}" x2="${W - padX}" y2="${H - padY}" stroke="var(--border-strong)" stroke-width="1" />
-            <path d="${areaPath}" fill="url(#trendGrad)" />
-            <path d="${linePath}" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-            ${pts.map(p => `
-              <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="var(--surface-solid)" stroke="var(--indigo)" stroke-width="2.5" />
-              <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="700">${p.count}</text>
-              <text x="${p.x}" y="${H - 6}" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">${p.label}</text>
-            `).join("")}
-          </svg>`;
-
-        // 5. Quick Insights
-        const topDept = sortedDepts.length ? sortedDepts[0] : ["None", 0];
-        const topTypeEntry = Object.entries(typeCounts).sort((a, b) => b[1] - a[1])[0] || ["None", 0];
-        const notedCount = records.filter(r => r.adminNotes && r.adminNotes.trim().length > 0).length;
-
-        els.insightsContainer.innerHTML = `
-          <div class="insight-item">
-            <div class="insight-title">Top Active Department</div>
-            <div class="insight-val">${escapeHTML(topDept[0])}</div>
-            <div class="insight-note">${topDept[1]} submission(s) recorded</div>
-          </div>
-          <div class="insight-item">
-            <div class="insight-title">Most Common Feedback Type</div>
-            <div class="insight-val">${escapeHTML(topTypeEntry[0])}</div>
-            <div class="insight-note">${topTypeEntry[1]} of ${total} total entries</div>
-          </div>
-          <div class="insight-item">
-            <div class="insight-title">Administrative Follow-Up</div>
-            <div class="insight-val">${notedCount} / ${total} Documented</div>
-            <div class="insight-note">${total ? Math.round((notedCount / total) * 100) : 0}% include resolution notes</div>
-          </div>`;
+          </tr>`).join("");
       }
 
       function refreshAll() {
-        renderRecords();
         renderDashboard();
+        renderRecords();
       }
 
-      // ------------------------------------------------------------
-      // Modal Operations
-      // ------------------------------------------------------------
+      // ============================================================
+      // DETAIL MODAL OPERATIONS
+      // ============================================================
       function openDetailModal(id) {
         const entry = records.find(r => r.id === id);
         if (!entry) return;
         els.editEntryId.value = entry.id;
         els.modalTitle.textContent = entry.subject;
         els.modalMeta.textContent = `${entry.id} • ${entry.date} • ${entry.department} • ${entry.isAnonymous ? "Anonymous" : entry.name}`;
-        els.modalBadges.innerHTML = `${typeBadge(entry.type)} ${statusBadge(entry.status)} ${prioritySpan(entry.priority)}`;
-        els.modalDescription.textContent = entry.description;
+        els.modalBadges.innerHTML = `${categoryBadge(entry.category)} ${statusBadge(entry.status)} ${urgencySpan(entry.urgency)}`;
+        els.modalDescription.textContent = entry.details;
         els.editStatus.value = entry.status;
-        els.editPriority.value = entry.priority;
+        els.editUrgency.value = entry.urgency;
         els.editNotes.value = entry.adminNotes || "";
         els.detailModal.classList.add("open");
       }
@@ -2209,39 +1887,18 @@ EKH Staffs Representative Committee
       }
 
       function deleteEntry(id) {
-        openConfirm("Delete Feedback Entry", `Are you sure you want to permanently delete ${id}?`, () => {
+        openConfirm("Delete Case", `Permanently delete case ${id}? This action cannot be undone.`, () => {
           records = records.filter(r => r.id !== id);
           saveRecords();
           closeDetailModal();
           refreshAll();
-          showToast(`Deleted entry ${id}`, "info");
+          showToast(`Deleted case ${id}`, "info");
         });
       }
 
-      // ------------------------------------------------------------
-      // Export / Import CSV & JSON
-      // ------------------------------------------------------------
-      function exportCSV() {
-        if (!records.length) {
-          showToast("No data available to export.", "error");
-          return;
-        }
-        const headers = ["ID", "Date", "Staff Name", "Anonymous", "Department", "Type", "Priority", "Status", "Subject", "Description", "Admin Notes"];
-        const csvCell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-        const rows = records.map(r => [
-          r.id, r.date, r.name, r.isAnonymous ? "Yes" : "No", r.department, r.type, r.priority, r.status, r.subject, r.description, r.adminNotes || ""
-        ].map(csvCell).join(","));
-        const csv = [headers.join(","), ...rows].join("\r\n");
-        downloadFile(csv, `eka-kotebe-feedback-${todayISO()}.csv`, "text/csv;charset=utf-8;");
-        showToast("CSV exported successfully!");
-      }
-
-      function exportJSON() {
-        const json = JSON.stringify(records, null, 2);
-        downloadFile(json, `eka-kotebe-feedback-backup-${todayISO()}.json`, "application/json");
-        showToast("JSON backup downloaded!");
-      }
-
+      // ============================================================
+      // EXPORT / IMPORT / PRINT
+      // ============================================================
       function downloadFile(content, filename, mime) {
         const blob = new Blob([content], { type: mime });
         const url = URL.createObjectURL(blob);
@@ -2254,24 +1911,38 @@ EKH Staffs Representative Committee
         URL.revokeObjectURL(url);
       }
 
+      function exportCSV() {
+        if (!records.length) { showToast("No data available to export.", "error"); return; }
+        const headers = ["Ticket ID", "Date", "Name/Phone", "Anonymous", "Department", "Category", "Urgency", "Status", "Subject", "Details", "Committee Notes"];
+        const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const rows = records.map(r => [r.id, r.date, r.name, r.isAnonymous ? "Yes" : "No", r.department, r.category, r.urgency, r.status, r.subject, r.details, r.adminNotes || ""].map(cell).join(","));
+        downloadFile([headers.join(","), ...rows].join("\r\n"), `eka-kotebe-grievances-${todayISO()}.csv`, "text/csv;charset=utf-8;");
+        showToast("CSV exported successfully!");
+      }
+
+      function exportJSON() {
+        downloadFile(JSON.stringify(records, null, 2), `eka-kotebe-backup-${todayISO()}.json`, "application/json");
+        showToast("JSON backup exported!");
+      }
+
       function importJSON(file) {
         const reader = new FileReader();
         reader.onload = e => {
           try {
             const parsed = JSON.parse(e.target.result);
             if (!Array.isArray(parsed)) throw new Error("Invalid format");
-            const existingIds = new Set(records.map(r => r.id));
+            const existing = new Set(records.map(r => r.id));
             let added = 0;
             parsed.forEach(item => {
-              if (item && item.subject && item.department && !existingIds.has(item.id)) {
+              if (item && item.subject && item.department && !existing.has(item.id)) {
                 records.push(item);
-                existingIds.add(item.id);
+                existing.add(item.id);
                 added++;
               }
             });
             saveRecords();
             refreshAll();
-            showToast(`Merged ${added} new record(s) from backup!`);
+            showToast(`Merged ${added} new case(s) from JSON backup!`);
           } catch (err) {
             showToast("Invalid JSON backup file.", "error");
           }
@@ -2279,21 +1950,25 @@ EKH Staffs Representative Committee
         reader.readAsText(file);
       }
 
-      // ------------------------------------------------------------
-      // Event Listeners
-      // ------------------------------------------------------------
+      function triggerPrint() {
+        els.printTimestamp.textContent = `Summary Report generated on ${new Date().toLocaleString()} • Total Cases: ${records.length}`;
+        switchTab("dashboard");
+        setTimeout(() => window.print(), 120);
+      }
+
+      // ============================================================
+      // EVENT LISTENERS
+      // ============================================================
       function bindEvents() {
-        // Theme
         els.themeToggle.addEventListener("click", () => {
-          const current = document.documentElement.getAttribute("data-theme");
-          applyTheme(current === "dark" ? "light" : "dark");
+          const cur = document.documentElement.getAttribute("data-theme");
+          applyTheme(cur === "dark" ? "light" : "dark");
         });
 
-        // Committee Lock / Unlock Button
         els.committeeLockBtn.addEventListener("click", () => {
           if (isCommitteeUnlocked) {
             setModeUI(false);
-            showToast("Returned to private Staff Submission Mode.", "info");
+            showToast("Locked & returned to Staff Submission Mode.", "info");
           } else {
             els.pinEntryInput.value = "";
             els.pinErrorMsg.textContent = "";
@@ -2303,14 +1978,11 @@ EKH Staffs Representative Committee
         });
 
         els.pinCancelBtn.addEventListener("click", () => els.pinModal.classList.remove("open"));
-        els.pinModal.addEventListener("click", e => {
-          if (e.target === els.pinModal) els.pinModal.classList.remove("open");
-        });
+        els.pinModal.addEventListener("click", e => { if (e.target === els.pinModal) els.pinModal.classList.remove("open"); });
 
         els.pinUnlockForm.addEventListener("submit", e => {
           e.preventDefault();
-          const entered = els.pinEntryInput.value.trim();
-          if (entered === getCommitteePin()) {
+          if (els.pinEntryInput.value.trim() === getCommitteePin()) {
             els.pinModal.classList.remove("open");
             setModeUI(true);
             showToast("Committee Portal unlocked.");
@@ -2321,48 +1993,8 @@ EKH Staffs Representative Committee
           }
         });
 
-        // Change PIN Form
-        els.changePinForm.addEventListener("submit", e => {
-          e.preventDefault();
-          const cur = els.currentPinInput.value.trim();
-          const nxt = els.newPinInput.value.trim();
-          const cfm = els.confirmNewPinInput.value.trim();
-          if (cur !== getCommitteePin()) {
-            showToast("Current PIN is incorrect.", "error");
-            return;
-          }
-          if (nxt.length < 4) {
-            showToast("New PIN must be at least 4 characters.", "error");
-            return;
-          }
-          if (nxt !== cfm) {
-            showToast("New PIN and confirmation do not match.", "error");
-            return;
-          }
-          localStorage.setItem(PIN_KEY, nxt);
-          els.changePinForm.reset();
-          showToast("Committee PIN updated successfully!");
-        });
-
-        // Committee Tabs
         els.tabBtns.forEach(btn => {
-          btn.addEventListener("click", () => {
-            const target = btn.dataset.tab;
-            els.tabBtns.forEach(b => {
-              b.classList.toggle("active", b === btn);
-              b.setAttribute("aria-selected", b === btn ? "true" : "false");
-            });
-            els.tabPanels.forEach(p => {
-              p.classList.toggle("active", p.id === `panel-${target}`);
-            });
-            if (target === "dashboard") renderDashboard();
-          });
-        });
-
-        // Submit Another Button on Ticket Screen
-        els.submitAnotherBtn.addEventListener("click", () => {
-          els.ticketConfirmCard.classList.add("hidden");
-          els.submitFormCard.classList.remove("hidden");
+          btn.addEventListener("click", () => switchTab(btn.dataset.tab));
         });
 
         // Anonymous Toggle
@@ -2373,120 +2005,104 @@ EKH Staffs Representative Committee
             els.staffName.disabled = true;
           } else {
             els.staffName.disabled = false;
-            els.staffName.placeholder = "e.g., Sr. Tigist Bekele / Dr. Dawit";
+            els.staffName.placeholder = "e.g., Sr. Tigist Bekele • 0911-000000";
           }
         });
 
-        // Form Submit
+        // Staff Submission
         els.feedbackForm.addEventListener("submit", e => {
           e.preventDefault();
           const dept = els.department.value;
           const subj = els.subject.value.trim();
-          const desc = els.description.value.trim();
-          const dateVal = els.entryDate.value || todayISO();
-
+          const desc = els.details.value.trim();
           if (!dept || !subj || !desc) {
-            showToast("Please fill in Department, Subject, and Description.", "error");
+            showToast("Please complete Department, Subject, and Details.", "error");
             return;
           }
-
           const anon = els.isAnonymous.checked;
-          const newEntry = {
-            id: generateId(),
+          const entry = {
+            id: generateTicketId(),
             name: anon ? "Anonymous" : (els.staffName.value.trim() || "Unspecified Staff"),
             isAnonymous: anon,
             department: dept,
-            type: els.entryType.value,
-            priority: els.priority.value,
+            category: els.entryCategory.value,
+            urgency: els.entryUrgency.value,
             subject: subj,
-            description: desc,
-            date: dateVal,
+            details: desc,
+            date: todayISO(),
             status: "Open",
             adminNotes: ""
           };
-
-          records.unshift(newEntry);
+          records.unshift(entry);
           saveRecords();
           els.feedbackForm.reset();
-          els.entryDate.value = todayISO();
           els.staffName.disabled = false;
-          els.staffName.placeholder = "e.g., Sr. Tigist Bekele / Dr. Dawit";
-
-          // Show private confirmation ticket screen
-          els.generatedTicketId.textContent = newEntry.id;
+          els.staffName.placeholder = "e.g., Sr. Tigist Bekele • 0911-000000";
+          els.generatedTicketId.textContent = entry.id;
           els.submitFormCard.classList.add("hidden");
           els.ticketConfirmCard.classList.remove("hidden");
-          showToast(`Submitted privately (${newEntry.id})`);
+          showToast(`Submitted privately (${entry.id})`);
+        });
+
+        els.submitAnotherBtn.addEventListener("click", () => {
+          els.ticketConfirmCard.classList.add("hidden");
+          els.submitFormCard.classList.remove("hidden");
         });
 
         // Filters
-        [els.searchInput, els.filterType, els.filterStatus, els.filterDepartment, els.filterPriority]
-          .forEach(el => el.addEventListener("input", renderRecords));
-
+        [els.searchInput, els.filterCategory, els.filterStatus, els.filterUrgency].forEach(el => {
+          el.addEventListener("input", renderRecords);
+        });
         els.clearFiltersBtn.addEventListener("click", () => {
           els.searchInput.value = "";
-          els.filterType.value = "All";
+          els.filterCategory.value = "All";
           els.filterStatus.value = "All";
-          els.filterDepartment.value = "All";
-          els.filterPriority.value = "All";
+          els.filterUrgency.value = "All";
           renderRecords();
-          showToast("Filters cleared.", "info");
+          showToast("Filters reset.", "info");
         });
 
         // Table Actions
         els.recordsTableBody.addEventListener("click", e => {
           const btn = e.target.closest("button[data-action]");
           if (!btn) return;
-          const id = btn.dataset.id;
-          if (btn.dataset.action === "view") openDetailModal(id);
-          if (btn.dataset.action === "delete") deleteEntry(id);
+          if (btn.dataset.action === "view") openDetailModal(btn.dataset.id);
+          if (btn.dataset.action === "delete") deleteEntry(btn.dataset.id);
         });
 
-        // Modal
+        // Detail Modal
         els.closeModalBtn.addEventListener("click", closeDetailModal);
         els.modalCancelBtn.addEventListener("click", closeDetailModal);
-        els.detailModal.addEventListener("click", e => {
-          if (e.target === els.detailModal) closeDetailModal();
-        });
-
+        els.detailModal.addEventListener("click", e => { if (e.target === els.detailModal) closeDetailModal(); });
         els.adminUpdateForm.addEventListener("submit", e => {
           e.preventDefault();
-          const id = els.editEntryId.value;
-          const entry = records.find(r => r.id === id);
+          const entry = records.find(r => r.id === els.editEntryId.value);
           if (!entry) return;
           entry.status = els.editStatus.value;
-          entry.priority = els.editPriority.value;
+          entry.urgency = els.editUrgency.value;
           entry.adminNotes = els.editNotes.value.trim();
           saveRecords();
           refreshAll();
           closeDetailModal();
-          showToast(`Updated ${id} successfully!`);
+          showToast(`Updated ${entry.id}!`);
+        });
+        els.modalDeleteBtn.addEventListener("click", () => deleteEntry(els.editEntryId.value));
+
+        // Change PIN
+        els.changePinForm.addEventListener("submit", e => {
+          e.preventDefault();
+          const cur = els.currentPinInput.value.trim();
+          const nxt = els.newPinInput.value.trim();
+          const cfm = els.confirmNewPinInput.value.trim();
+          if (cur !== getCommitteePin()) { showToast("Current PIN is incorrect.", "error"); return; }
+          if (nxt.length < 4) { showToast("New PIN must be at least 4 characters.", "error"); return; }
+          if (nxt !== cfm) { showToast("New PIN and confirmation do not match.", "error"); return; }
+          try { localStorage.setItem(PIN_KEY, nxt); } catch (err) {}
+          els.changePinForm.reset();
+          showToast("Committee PIN updated successfully!");
         });
 
-        els.modalDeleteBtn.addEventListener("click", () => {
-          deleteEntry(els.editEntryId.value);
-        });
-
-        // Confirm Modal
-        els.confirmCancelBtn.addEventListener("click", closeConfirm);
-        els.confirmModal.addEventListener("click", e => {
-          if (e.target === els.confirmModal) closeConfirm();
-        });
-        els.confirmOkBtn.addEventListener("click", () => {
-          if (typeof confirmCallback === "function") confirmCallback();
-          closeConfirm();
-        });
-
-        // Escape key closes any open modal
-        document.addEventListener("keydown", e => {
-          if (e.key === "Escape") {
-            els.pinModal.classList.remove("open");
-            closeDetailModal();
-            closeConfirm();
-          }
-        });
-
-        // Export / Import / Reset / Print
+        // Backup / Restore / Clear All
         els.exportCsvBtn.addEventListener("click", exportCSV);
         els.exportJsonBtn.addEventListener("click", exportJSON);
         els.importJsonBtn.addEventListener("click", () => els.importFileInput.click());
@@ -2494,32 +2110,43 @@ EKH Staffs Representative Committee
           if (e.target.files[0]) importJSON(e.target.files[0]);
           e.target.value = "";
         });
+        els.printReportBtn.addEventListener("click", triggerPrint);
+        els.dashPrintBtn.addEventListener("click", triggerPrint);
 
-        els.resetSampleBtn.addEventListener("click", () => {
-          openConfirm("Reset Sample Data", "This will replace current local records with the default 6 sample entries.", () => {
-            records = JSON.parse(JSON.stringify(SAMPLE_DATA));
+        els.clearAllDataBtn.addEventListener("click", () => {
+          openConfirm("Clear All Data", "This will permanently delete ALL stored cases from this browser. Are you sure?", () => {
+            records = [];
             saveRecords();
             refreshAll();
-            showToast("Sample data restored.", "info");
+            showToast("All stored data cleared.", "info");
           });
         });
 
-        els.printReportBtn.addEventListener("click", () => {
-          els.printTimestamp.textContent = `Summary Report generated on ${new Date().toLocaleString()} • Total Records: ${records.length}`;
-          window.print();
+        // Confirm Modal
+        els.confirmCancelBtn.addEventListener("click", closeConfirm);
+        els.confirmModal.addEventListener("click", e => { if (e.target === els.confirmModal) closeConfirm(); });
+        els.confirmOkBtn.addEventListener("click", () => {
+          if (typeof confirmCallback === "function") confirmCallback();
+          closeConfirm();
+        });
+
+        // Escape Key closes any open modal
+        document.addEventListener("keydown", e => {
+          if (e.key === "Escape") {
+            els.pinModal.classList.remove("open");
+            closeDetailModal();
+            closeConfirm();
+          }
         });
       }
 
-      // ------------------------------------------------------------
-      // Initialize
-      // ------------------------------------------------------------
       function init() {
-        const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+        let savedTheme = "light";
+        try { savedTheme = localStorage.getItem(THEME_KEY) || "light"; } catch (e) {}
         applyTheme(savedTheme);
-        els.entryDate.value = todayISO();
         loadRecords();
         bindEvents();
-        setModeUI(false); // Strictly open in Staff Submission Mode on load
+        setModeUI(false);
       }
 
       if (document.readyState === "loading") {
